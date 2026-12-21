@@ -2580,6 +2580,7 @@ button:active { transform: scale(.97); }
     body.appendChild(summary);
     var offset = 0;
     groups.forEach(function (g) {
+      var base = offset;
       var sec = document.createElement("div");
       sec.className = "gal-group";
       var h = document.createElement("h3");
@@ -2599,7 +2600,7 @@ button:active { transform: scale(.97); }
         im.src = it.src;
         im.alt = "오답노트 사진";
         tb.appendChild(im);
-        tb.addEventListener("click", function () { openLightbox(flat, offset + idx); });
+        tb.addEventListener("click", function () { openLightbox(flat, base + idx); });
         tile.appendChild(tb);
         var meta = document.createElement("div");
         meta.className = "day-photo-meta";
