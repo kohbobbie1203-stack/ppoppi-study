@@ -29,7 +29,9 @@
   --c-situ: #D97706;
   --c-law: #9333EA;
   --t-lang-bg: #E7F0FF; --t-lang-fg: #2756B8;
+  --t-data-bg: #D9F3EF; --t-data-fg: #0B6A61;
   --t-situ-bg: #FFEAD9; --t-situ-fg: #B85216;
+  --t-law-bg: #F1E8FB; --t-law-fg: #6B2FA0;
   --t-exam-bg: #F5E9D6; --t-exam-fg: #8C4E12;
   --t-skill-bg: #DCF6EA; --t-skill-fg: #157347;
   --t-etc-bg: #F0EAE2; --t-etc-fg: #5E534B;
@@ -59,7 +61,9 @@
     --c-situ: #FBBF24;
     --c-law: #C084FC;
     --t-lang-bg: rgba(96,165,250,0.2); --t-lang-fg: #93C5FD;
+    --t-data-bg: rgba(45,212,191,0.2); --t-data-fg: #5EEAD4;
     --t-situ-bg: rgba(251,146,60,0.2); --t-situ-fg: #FDBA74;
+    --t-law-bg: rgba(192,132,252,0.2); --t-law-fg: #D8B4FE;
     --t-exam-bg: rgba(224,159,90,0.2); --t-exam-fg: #F5C38A;
     --t-skill-bg: rgba(52,211,153,0.18); --t-skill-fg: #6EE7B7;
     --t-etc-bg: rgba(255,248,240,0.1); --t-etc-fg: #D6CBC1;
@@ -427,12 +431,14 @@ button:active { transform: scale(.97); }
 .wrong-list { display: flex; flex-direction: column; gap: 8px; }
 .wrong-item {
   display: flex;
-  align-items: flex-start;
+  flex-direction: column;
+  align-items: stretch;
   gap: 8px;
   background: var(--fill-soft);
   padding: 10px 12px;
   border-radius: 14px;
 }
+.wrong-item-row { display: flex; align-items: flex-start; gap: 8px; width: 100%; }
 .wrong-num {
   min-width: 44px;
   height: 28px;
@@ -627,6 +633,152 @@ button:active { transform: scale(.97); }
 }
 .modal h3 { margin: 0; font-size: 16px; }
 .modal-btns { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* ===== Wrong-note photos ===== */
+.sr-file {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; opacity: 0;
+}
+.photo-add-btn {
+  position: relative; overflow: hidden;
+  min-height: 44px; padding: 0 14px; border-radius: 12px;
+  background: var(--key-soft); color: var(--key);
+  font-size: 13.5px; font-weight: 800;
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  cursor: pointer; white-space: nowrap; flex: none;
+  transition: transform 120ms ease-out, opacity 120ms ease-out;
+}
+.photo-add-btn:active { transform: scale(.97); }
+.photo-hint { font-size: 12.5px; }
+.wrong-photo-row { display: flex; align-items: center; gap: 8px; margin: -4px 0 10px; flex-wrap: wrap; }
+.wrong-pending { display: none; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+.wrong-pending.open { display: flex; }
+.wrong-photos { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.photo-thumb-wrap { position: relative; flex: none; }
+.photo-thumb {
+  display: block; width: 72px; height: 72px; padding: 0; border-radius: 12px;
+  overflow: hidden; background: var(--fill);
+}
+.photo-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo-thumb:active { transform: scale(.96); }
+.photo-x {
+  position: absolute; top: -7px; right: -7px; z-index: 2;
+  width: 24px; height: 24px; border-radius: 999px;
+  background: var(--text); color: var(--ground);
+  display: inline-flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.28);
+}
+.photo-x::after { content: ""; position: absolute; inset: -10px; }
+.photo-x svg { width: 11px; height: 11px; display: block; }
+.photo-add-inline {
+  position: relative; overflow: hidden;
+  width: 72px; height: 72px; border-radius: 12px;
+  border: 1.5px dashed var(--key);
+  background: var(--fill-soft); color: var(--key);
+  font-size: 12px; font-weight: 800;
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  cursor: pointer; flex: none; text-align: center; line-height: 1.2;
+  transition: transform 120ms ease-out;
+}
+.photo-add-inline:active { transform: scale(.96); }
+
+.photo-section {
+  margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--fill);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.photo-section-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.photo-section-title { margin: 0; font-size: 14.5px; font-weight: 800; min-width: 0; }
+.photo-tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.day-photo-controls { display: flex; gap: 8px; align-items: stretch; }
+.day-photo-controls .input { min-height: 44px; font-size: 13.5px; }
+.photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 8px; }
+.day-photo-tile {
+  position: relative; background: var(--fill-soft); border-radius: 14px; padding: 6px;
+  display: flex; flex-direction: column; gap: 5px; min-width: 0;
+}
+.day-photo-thumb {
+  display: block; width: 100%; aspect-ratio: 1 / 1; padding: 0; border-radius: 10px;
+  overflow: hidden; background: var(--fill);
+}
+.day-photo-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.day-photo-thumb:active { transform: scale(.98); }
+.day-photo-meta { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 0 2px 2px; }
+.photo-tag-pill { align-self: flex-start; font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+.day-photo-memo {
+  font-size: 12px; font-weight: 600; line-height: 1.35; color: var(--text); word-break: keep-all;
+  overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.day-photo-empty {
+  padding: 16px 10px; border-radius: 14px; background: var(--fill-soft); color: var(--quiet);
+  font-size: 13px; text-align: center; line-height: 1.5; grid-column: 1 / -1;
+}
+
+/* Photo gallery sheet */
+.sheet-bg { position: fixed; inset: 0; background: var(--ground); z-index: 70; display: none; flex-direction: column; }
+.sheet-bg.open { display: flex; }
+.sheet { width: 100%; max-width: 900px; margin: 0 auto; height: 100%; display: flex; flex-direction: column; min-height: 0; }
+.sheet-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex: none;
+  padding: calc(12px + env(safe-area-inset-top)) 14px 10px;
+  border-bottom: 1px solid var(--fill);
+}
+.sheet-title { margin: 0; font-size: 16px; font-weight: 800; min-width: 0; }
+.sheet-close {
+  width: 44px; height: 44px; border-radius: 12px; background: var(--fill); color: var(--text);
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+}
+.sheet-body {
+  flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; min-height: 0;
+  padding: 14px 14px calc(30px + env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; gap: 16px;
+}
+.gal-group { display: flex; flex-direction: column; gap: 8px; }
+.gal-group-title { margin: 0; font-size: 13px; font-weight: 800; color: var(--key); }
+
+/* Lightbox */
+.lightbox {
+  position: fixed; inset: 0; z-index: 110; display: none;
+  background: rgba(16,13,11,0.94);
+  flex-direction: column; align-items: stretch; justify-content: center;
+  padding: calc(env(safe-area-inset-top) + 8px) 8px calc(env(safe-area-inset-bottom) + 8px);
+}
+.lightbox.open { display: flex; }
+.lb-close {
+  position: absolute; top: calc(env(safe-area-inset-top) + 10px); right: 12px; z-index: 3;
+  width: 44px; height: 44px; border-radius: 999px; background: rgba(255,255,255,0.16); color: #FFFFFF;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.lb-close svg { width: 20px; height: 20px; display: block; }
+.lb-stage { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; width: 100%; }
+.lb-img {
+  max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 10px;
+  background: #FFFFFF; display: block; box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+.lb-nav {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+  width: 44px; height: 56px; border-radius: 14px; background: rgba(255,255,255,0.16); color: #FFFFFF;
+  display: none; align-items: center; justify-content: center; font-size: 28px; line-height: 1;
+}
+.lb-nav:active { transform: translateY(-50%) scale(.95); }
+.lb-prev { left: 4px; }
+.lb-next { right: 4px; }
+.lb-bar { flex: none; padding: 10px 12px 2px; display: flex; flex-direction: column; gap: 4px; align-items: center; text-align: center; }
+.lb-caption { color: #F5EFE8; font-size: 13.5px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.lb-counter { color: rgba(255,255,255,0.66); font-size: 12px; font-weight: 700; }
+
+/* Toast */
+.app-toast {
+  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 12px);
+  background: var(--text); color: var(--ground); padding: 11px 16px; border-radius: 14px;
+  font-size: 13px; font-weight: 600; line-height: 1.4; max-width: min(92vw, 420px); text-align: center;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25); opacity: 0; pointer-events: none; z-index: 120;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+.app-toast.show { opacity: 1; transform: translate(-50%, 0); }
+.app-toast.is-error { background: var(--fail); color: #FFFFFF; }
+@media (prefers-color-scheme: dark) {
+  .app-toast.is-error { color: #181412; }
+}
 </style>
 </head>
 <body>
@@ -767,6 +919,15 @@ button:active { transform: scale(.97); }
         </button>
       </form>
 
+      <div class="wrong-photo-row">
+        <label class="photo-add-btn" id="wrongPhotoBtn">
+          <input type="file" id="wrongPhotoInput" accept="image/*" multiple class="sr-file">
+          📷 사진
+        </label>
+        <span class="photo-hint quiet" id="wrongPhotoHint">오답노트 사진을 함께 첨부할 수 있어요</span>
+      </div>
+      <div class="wrong-pending" id="wrongPendingPhotos"></div>
+
       <div class="wrong-list" id="wrongList"></div>
       <div id="prevWrongsWrap"></div>
     </section>
@@ -847,6 +1008,25 @@ button:active { transform: scale(.97); }
         </form>
 
         <textarea class="memo" id="memoInput" placeholder="이 날 간단 메모"></textarea>
+
+        <div class="photo-section" id="dayPhotoSection">
+          <div class="photo-section-head">
+            <h3 class="photo-section-title" id="dayPhotoTitle">📷 오늘의 오답노트 사진</h3>
+            <div style="display:flex;align-items:center;gap:6px;flex:none;">
+              <span class="quiet" id="dayPhotoCount" style="font-size:12px;"></span>
+              <button class="btn-ghost" id="openGalleryBtn" type="button" style="min-height:36px;padding:0 11px;font-size:12.5px;">전체 모아보기</button>
+            </div>
+          </div>
+          <div class="photo-tag-row" id="dayPhotoTags"></div>
+          <div class="day-photo-controls">
+            <label class="photo-add-btn" id="dayPhotoBtn">
+              <input type="file" id="dayPhotoInput" accept="image/*" multiple class="sr-file">
+              📷 사진 올리기
+            </label>
+            <input class="input" id="dayPhotoMemo" type="text" placeholder="짧은 메모 (예: 26회 언어 12번)" autocomplete="off" maxlength="80">
+          </div>
+          <div class="photo-grid" id="dayPhotoGrid"></div>
+        </div>
       </div>
 
       <div id="plannerCalWrap" style="display:none;">
@@ -962,7 +1142,7 @@ button:active { transform: scale(.97); }
     <div class="backup-bar">
       <div>
         <div style="font-size:13.5px;font-weight:700;">💾 데이터 백업 · 옮기기</div>
-        <div class="quiet" style="font-size:12px;">피클 앱 ↔ 외부 사파리 앱 간 기록을 옮길 때 써요</div>
+        <div class="quiet" style="font-size:12px;">피클 앱 ↔ 외부 사파리 앱 간 기록을 옮길 때 써요 (오답 사진 포함)</div>
       </div>
       <div style="display:flex;gap:6px;">
         <button class="btn-ghost" id="exportBtn" type="button">내보내기</button>
@@ -1016,6 +1196,37 @@ button:active { transform: scale(.97); }
   </div>
 </div>
 
+<!-- Photo gallery sheet -->
+<div class="sheet-bg" id="galleryModal" aria-hidden="true">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 class="sheet-title">📷 오답노트 사진 모아보기</h2>
+      <button class="sheet-close" id="galleryCloseBtn" type="button" aria-label="닫기">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body" id="galleryBody"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="오답노트 사진 확대" aria-hidden="true">
+  <button class="lb-close" id="lbCloseBtn" type="button" aria-label="닫기">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <div class="lb-stage" id="lbStage">
+    <button class="lb-nav lb-prev" id="lbPrevBtn" type="button" aria-label="이전 사진">‹</button>
+    <img class="lb-img" id="lbImg" alt="오답노트 사진">
+    <button class="lb-nav lb-next" id="lbNextBtn" type="button" aria-label="다음 사진">›</button>
+  </div>
+  <div class="lb-bar">
+    <div class="lb-caption" id="lbCaption"></div>
+    <div class="lb-counter" id="lbCounter"></div>
+  </div>
+</div>
+
+<div class="app-toast" id="appToast" role="status" aria-live="polite"></div>
+
 <script>
 (function () {
   function pad2(n) { return n < 10 ? "0" + n : "" + n; }
@@ -1032,6 +1243,139 @@ button:active { transform: scale(.97); }
   function esc(s) {
     return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   }
+
+  /* ====== Shared: toast · safe storage · photo compression · lightbox ====== */
+  var X_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  var toastTimer = null, lastToastMsg = "", lastToastAt = 0;
+  function showToast(msg, isError) {
+    var el = document.getElementById("appToast");
+    if (!el) return;
+    var now = Date.now();
+    if (msg === lastToastMsg && now - lastToastAt < 1800) return;
+    lastToastMsg = msg; lastToastAt = now;
+    el.textContent = msg;
+    el.classList.toggle("is-error", !!isError);
+    el.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("show"); }, isError ? 3600 : 2200);
+  }
+  function safeSetItem(key, val) {
+    try { localStorage.setItem(key, val); return true; }
+    catch (e) {
+      var quota = e && (e.name === "QuotaExceededError" || e.name === "NS_ERROR_DOM_QUOTA_REACHED" || e.code === 22 || e.code === 1014);
+      if (quota) showToast("저장 공간이 가득 찼어요 😢 사진 몇 장을 지우거나 💾 내보내기로 백업해 주세요.", true);
+      else showToast("저장에 실패했어요. 다시 시도해 주세요.", true);
+      return false;
+    }
+  }
+
+  var PHOTO_MAX_DIM = 1000;
+  var PHOTO_QUALITY = 0.72;
+  function compressImageFile(file) {
+    return new Promise(function (resolve, reject) {
+      if (!file || (file.type && file.type.indexOf("image/") !== 0)) { reject(new Error("type")); return; }
+      var reader = new FileReader();
+      reader.onerror = function () { reject(new Error("read")); };
+      reader.onload = function () {
+        var img = new Image();
+        img.onerror = function () { reject(new Error("decode")); };
+        img.onload = function () {
+          try {
+            var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+            if (!w || !h) { reject(new Error("size")); return; }
+            var scale = Math.min(1, PHOTO_MAX_DIM / Math.max(w, h));
+            var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+            var canvas = document.createElement("canvas");
+            canvas.width = cw; canvas.height = ch;
+            var ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillRect(0, 0, cw, ch);
+            ctx.drawImage(img, 0, 0, cw, ch);
+            var dataUrl = canvas.toDataURL("image/jpeg", PHOTO_QUALITY);
+            if (!dataUrl || dataUrl.indexOf("data:image/jpeg") !== 0) { reject(new Error("encode")); return; }
+            resolve(dataUrl);
+          } catch (err) { reject(err); }
+        };
+        img.src = String(reader.result || "");
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+  function compressMany(files) {
+    var arr = Array.prototype.slice.call(files || []);
+    var out = [], failed = 0;
+    return arr.reduce(function (p, f) {
+      return p.then(function () {
+        return compressImageFile(f).then(function (d) { out.push(d); }).catch(function () { failed++; });
+      });
+    }, Promise.resolve()).then(function () { return { photos: out, failed: failed }; });
+  }
+
+  /* ====== Lightbox ====== */
+  var lbItems = [], lbIndex = 0;
+  function renderLightbox() {
+    var it = lbItems[lbIndex];
+    if (!it) return;
+    var img = document.getElementById("lbImg");
+    img.src = it.src;
+    img.alt = it.alt || "오답노트 사진";
+    document.getElementById("lbCaption").textContent = it.caption || "";
+    document.getElementById("lbCounter").textContent = lbItems.length > 1 ? (lbIndex + 1) + " / " + lbItems.length : "";
+    var multi = lbItems.length > 1;
+    document.getElementById("lbPrevBtn").style.display = multi ? "inline-flex" : "none";
+    document.getElementById("lbNextBtn").style.display = multi ? "inline-flex" : "none";
+  }
+  function openLightbox(items, index) {
+    lbItems = (items || []).filter(function (x) { return x && x.src; });
+    if (!lbItems.length) return;
+    lbIndex = Math.max(0, Math.min(lbItems.length - 1, index || 0));
+    renderLightbox();
+    var lb = document.getElementById("lightbox");
+    lb.classList.add("open");
+    lb.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+  function closeLightbox() {
+    var lb = document.getElementById("lightbox");
+    lb.classList.remove("open");
+    lb.setAttribute("aria-hidden", "true");
+    document.getElementById("lbImg").removeAttribute("src");
+    if (!document.getElementById("galleryModal").classList.contains("open")) document.body.style.overflow = "";
+  }
+  function stepLightbox(delta) {
+    if (lbItems.length < 2) return;
+    lbIndex = (lbIndex + delta + lbItems.length) % lbItems.length;
+    renderLightbox();
+  }
+  document.getElementById("lbCloseBtn").addEventListener("click", closeLightbox);
+  document.getElementById("lbPrevBtn").addEventListener("click", function () { stepLightbox(-1); });
+  document.getElementById("lbNextBtn").addEventListener("click", function () { stepLightbox(1); });
+  document.getElementById("lightbox").addEventListener("click", function (e) {
+    if (e.target === this || e.target.id === "lbStage") closeLightbox();
+  });
+  var lbTouchX = null, lbTouchY = null;
+  document.getElementById("lbStage").addEventListener("touchstart", function (e) {
+    if (e.touches.length !== 1) { lbTouchX = null; return; }
+    lbTouchX = e.touches[0].clientX; lbTouchY = e.touches[0].clientY;
+  }, { passive: true });
+  document.getElementById("lbStage").addEventListener("touchend", function (e) {
+    if (lbTouchX === null) return;
+    var t = e.changedTouches && e.changedTouches[0];
+    if (!t) { lbTouchX = null; return; }
+    var dx = t.clientX - lbTouchX, dy = t.clientY - lbTouchY;
+    lbTouchX = null;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) stepLightbox(dx < 0 ? 1 : -1);
+  }, { passive: true });
+  document.addEventListener("keydown", function (e) {
+    var lb = document.getElementById("lightbox");
+    if (lb.classList.contains("open")) {
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft") stepLightbox(-1);
+      else if (e.key === "ArrowRight") stepLightbox(1);
+      return;
+    }
+    if (e.key === "Escape" && document.getElementById("galleryModal").classList.contains("open")) closeGallery();
+  });
 
   /* ====== Main Tab Navigation ====== */
   var mainTab = sessionStorage.getItem("ppoppi_main_tab") || "hoedok";
@@ -1078,7 +1422,7 @@ button:active { transform: scale(.97); }
   });
   document.getElementById("ddaySaveBtn").addEventListener("click", function () {
     var v = document.getElementById("ddayInput").value;
-    if (v) localStorage.setItem("momo_dday", v);
+    if (v) safeSetItem("momo_dday", v);
     document.getElementById("ddayModal").classList.remove("open");
     renderDday();
   });
@@ -1098,14 +1442,14 @@ button:active { transform: scale(.97); }
     if (raw) { try { var a = JSON.parse(raw); if (Array.isArray(a) && a.length) return a; } catch (e) {} }
     return DEFAULT_YEARS.slice();
   }
-  function saveYears(arr) { localStorage.setItem("years_list", JSON.stringify(arr)); }
+  function saveYears(arr) { safeSetItem("years_list", JSON.stringify(arr)); }
 
   function getRounds(year, subj) {
     var raw = localStorage.getItem("rounds_" + year + "_" + subj);
     if (raw) { try { var a = JSON.parse(raw); if (Array.isArray(a) && a.length) return a; } catch (e) {} }
     return [1];
   }
-  function saveRounds(year, subj, arr) { localStorage.setItem("rounds_" + year + "_" + subj, JSON.stringify(arr)); }
+  function saveRounds(year, subj, arr) { safeSetItem("rounds_" + year + "_" + subj, JSON.stringify(arr)); }
 
   function getRec(year, subj, round) {
     var raw = localStorage.getItem("rec_" + year + "_" + subj + "_" + round);
@@ -1122,7 +1466,7 @@ button:active { transform: scale(.97); }
     return { score: null, date: "", wrongs: [] };
   }
   function saveRec(year, subj, round, rec) {
-    localStorage.setItem("rec_" + year + "_" + subj + "_" + round, JSON.stringify(rec));
+    return safeSetItem("rec_" + year + "_" + subj + "_" + round, JSON.stringify(rec));
   }
 
   function latestScore(year, subj) {
@@ -1157,6 +1501,69 @@ button:active { transform: scale(.97); }
     subj: "언어논리",
     round: 1
   };
+
+  /* Wrong-note photos for the score editor */
+  var MAX_WRONG_PHOTOS = 8;
+  var pendingWrongPhotos = [];
+  var pendingWrongTarget = "";
+  function wrongTargetKey() { return hState.year + "|" + hState.subj + "|" + hState.round; }
+  function renderPendingWrongPhotos() {
+    var wrap = document.getElementById("wrongPendingPhotos");
+    var hint = document.getElementById("wrongPhotoHint");
+    wrap.innerHTML = "";
+    if (!pendingWrongPhotos.length) {
+      wrap.classList.remove("open");
+      hint.textContent = "오답노트 사진을 함께 첨부할 수 있어요";
+      return;
+    }
+    wrap.classList.add("open");
+    hint.textContent = "📎 " + pendingWrongPhotos.length + "장 첨부 대기 중 · 번호를 저장하면 함께 저장돼요";
+    pendingWrongPhotos.forEach(function (src, i) {
+      var tw = document.createElement("div");
+      tw.className = "photo-thumb-wrap";
+      var tb = document.createElement("button");
+      tb.type = "button";
+      tb.className = "photo-thumb";
+      tb.setAttribute("aria-label", "첨부 대기 사진 크게 보기");
+      var im = document.createElement("img");
+      im.src = src;
+      im.alt = "첨부 대기 오답노트 사진";
+      tb.appendChild(im);
+      tb.addEventListener("click", function () {
+        openLightbox(pendingWrongPhotos.map(function (s) { return { src: s, caption: "저장 전 첨부 사진" }; }), i);
+      });
+      var xb = document.createElement("button");
+      xb.type = "button";
+      xb.className = "photo-x";
+      xb.setAttribute("aria-label", "첨부 사진 빼기");
+      xb.innerHTML = X_SVG;
+      xb.addEventListener("click", function () { pendingWrongPhotos.splice(i, 1); renderPendingWrongPhotos(); });
+      tw.appendChild(tb);
+      tw.appendChild(xb);
+      wrap.appendChild(tw);
+    });
+  }
+  document.getElementById("wrongPhotoInput").addEventListener("change", function (e) {
+    var files = e.target.files;
+    if (!files || !files.length) return;
+    document.getElementById("wrongPhotoHint").textContent = "사진 변환 중…";
+    compressMany(files).then(function (res) {
+      var room = Math.max(0, MAX_WRONG_PHOTOS - pendingWrongPhotos.length);
+      var added = res.photos.slice(0, room);
+      pendingWrongPhotos = pendingWrongPhotos.concat(added);
+      renderPendingWrongPhotos();
+      if (res.failed && !added.length) showToast("사진을 불러오지 못했어요. 스크린샷으로 다시 시도해 주세요.", true);
+      else if (res.failed) showToast("사진 " + res.failed + "장은 불러오지 못했어요. 스크린샷으로 다시 시도해 주세요.");
+      else if (res.photos.length > added.length) showToast("한 오답당 사진은 " + MAX_WRONG_PHOTOS + "장까지 저장할 수 있어요.");
+    });
+    e.target.value = "";
+  });
+  function wrongPhotoItems(w, year, subj, round) {
+    var photos = Array.isArray(w.photos) ? w.photos : [];
+    var numTxt = (!w.num || w.num === "-") ? "사진" : (w.num.indexOf("번") !== -1 ? w.num : w.num + "번");
+    var cap = year + "년 " + subj + " " + round + "회독 · " + numTxt + (w.note ? " · " + w.note : "");
+    return photos.map(function (src) { return { src: src, caption: cap, alt: "오답노트 사진" }; });
+  }
 
   function renderHoedokHeader() {
     var years = getYears();
@@ -1370,6 +1777,12 @@ button:active { transform: scale(.97); }
   }
 
   function renderHoedokEditor() {
+    var curTarget = wrongTargetKey();
+    if (pendingWrongTarget !== curTarget) {
+      if (pendingWrongPhotos.length) { pendingWrongPhotos = []; showToast("과목·회독이 바뀌어 첨부 대기 사진을 비웠어요."); }
+      pendingWrongTarget = curTarget;
+    }
+    renderPendingWrongPhotos();
     document.getElementById("editorSub").textContent = hState.year.slice(-2) + "년 · " + hState.subj + " " + hState.round + "회독";
     var subjTabs = document.getElementById("subjTabs");
     subjTabs.innerHTML = "";
@@ -1428,9 +1841,13 @@ button:active { transform: scale(.97); }
       rec.wrongs.forEach(function (w, idx) {
         var item = document.createElement("div");
         item.className = "wrong-item";
+
+        var row = document.createElement("div");
+        row.className = "wrong-item-row";
+
         var numBadge = document.createElement("div");
         numBadge.className = "wrong-num";
-        numBadge.textContent = w.num.indexOf("번") !== -1 ? w.num : w.num + "번";
+        numBadge.textContent = (!w.num || w.num === "-") ? "사진" : (w.num.indexOf("번") !== -1 ? w.num : w.num + "번");
 
         var noteTa = document.createElement("textarea");
         noteTa.className = "wrong-note";
@@ -1453,9 +1870,76 @@ button:active { transform: scale(.97); }
           saveRec(hState.year, hState.subj, hState.round, cur);
           renderHoedokEditor();
         });
-        item.appendChild(numBadge);
-        item.appendChild(noteTa);
-        item.appendChild(delBtn);
+        row.appendChild(numBadge);
+        row.appendChild(noteTa);
+        row.appendChild(delBtn);
+        item.appendChild(row);
+
+        var photos = Array.isArray(w.photos) ? w.photos : [];
+        var pWrap = document.createElement("div");
+        pWrap.className = "wrong-photos";
+        photos.forEach(function (src, pi) {
+          var tw = document.createElement("div");
+          tw.className = "photo-thumb-wrap";
+          var tb = document.createElement("button");
+          tb.type = "button";
+          tb.className = "photo-thumb";
+          tb.setAttribute("aria-label", "오답노트 사진 크게 보기");
+          var im = document.createElement("img");
+          im.src = src;
+          im.alt = "오답노트 사진";
+          tb.appendChild(im);
+          tb.addEventListener("click", function () {
+            openLightbox(wrongPhotoItems(w, hState.year, hState.subj, hState.round), pi);
+          });
+          var xb = document.createElement("button");
+          xb.type = "button";
+          xb.className = "photo-x";
+          xb.setAttribute("aria-label", "사진 삭제");
+          xb.innerHTML = X_SVG;
+          xb.addEventListener("click", function () {
+            var cur = getRec(hState.year, hState.subj, hState.round);
+            if (!cur.wrongs[idx]) return;
+            var list = Array.isArray(cur.wrongs[idx].photos) ? cur.wrongs[idx].photos : [];
+            list.splice(pi, 1);
+            cur.wrongs[idx].photos = list;
+            saveRec(hState.year, hState.subj, hState.round, cur);
+            renderHoedokEditor();
+          });
+          tw.appendChild(tb);
+          tw.appendChild(xb);
+          pWrap.appendChild(tw);
+        });
+
+        var addLbl = document.createElement("label");
+        addLbl.className = "photo-add-inline";
+        addLbl.innerHTML = '<input type="file" accept="image/*" multiple class="sr-file"><span>+ 사진</span>';
+        var addInp = addLbl.querySelector("input");
+        addInp.addEventListener("change", function (e) {
+          var files = e.target.files;
+          if (!files || !files.length) return;
+          compressMany(files).then(function (res) {
+            if (!res.photos.length) {
+              if (res.failed) showToast("사진을 불러오지 못했어요. 스크린샷으로 다시 시도해 주세요.", true);
+              return;
+            }
+            var cur = getRec(hState.year, hState.subj, hState.round);
+            if (!cur.wrongs[idx]) return;
+            var list = Array.isArray(cur.wrongs[idx].photos) ? cur.wrongs[idx].photos.slice() : [];
+            var room = Math.max(0, MAX_WRONG_PHOTOS - list.length);
+            var add = res.photos.slice(0, room);
+            if (!add.length) { showToast("한 오답당 사진은 " + MAX_WRONG_PHOTOS + "장까지 저장할 수 있어요."); return; }
+            cur.wrongs[idx].photos = list.concat(add);
+            if (saveRec(hState.year, hState.subj, hState.round, cur)) {
+              if (res.failed) showToast("사진 " + res.failed + "장은 불러오지 못했어요. 스크린샷으로 다시 시도해 주세요.");
+              else if (res.photos.length > add.length) showToast("한 오답당 사진은 " + MAX_WRONG_PHOTOS + "장까지 저장할 수 있어요.");
+              renderHoedokEditor();
+            }
+          });
+          e.target.value = "";
+        });
+        pWrap.appendChild(addLbl);
+        item.appendChild(pWrap);
         wrongList.appendChild(item);
       });
     }
@@ -1473,7 +1957,8 @@ button:active { transform: scale(.97); }
         prevRec.wrongs.forEach(function (pw) {
           var t = document.createElement("span");
           t.className = "prev-tag";
-          t.textContent = (pw.num.indexOf("번") !== -1 ? pw.num : pw.num + "번") + (pw.note ? " · " + pw.note : "");
+          var pNum = (!pw.num || pw.num === "-") ? "사진" : (pw.num.indexOf("번") !== -1 ? pw.num : pw.num + "번");
+          t.textContent = pNum + (pw.note ? " · " + pw.note : "");
           tags.appendChild(t);
         });
         box.appendChild(tags);
@@ -1524,10 +2009,13 @@ button:active { transform: scale(.97); }
     var numEl = document.getElementById("wrongNum");
     var noteEl = document.getElementById("wrongNote");
     var num = numEl.value.trim(), note = noteEl.value.trim();
-    if (!num && !note) return;
+    if (!num && !note && !pendingWrongPhotos.length) return;
     var cur = getRec(hState.year, hState.subj, hState.round);
-    cur.wrongs.push({ id: Date.now(), num: num || "-", note: note });
-    saveRec(hState.year, hState.subj, hState.round, cur);
+    var entry = { id: Date.now(), num: num || "-", note: note };
+    if (pendingWrongPhotos.length) entry.photos = pendingWrongPhotos.slice();
+    cur.wrongs.push(entry);
+    if (!saveRec(hState.year, hState.subj, hState.round, cur)) return;
+    pendingWrongPhotos = [];
     numEl.value = "";
     noteEl.value = "";
     renderHoedokEditor();
@@ -1647,9 +2135,9 @@ button:active { transform: scale(.97); }
     }
     return [];
   }
-  function saveDayItems(dateStr, items) { localStorage.setItem("momo_day_" + dateStr, JSON.stringify(items)); }
+  function saveDayItems(dateStr, items) { return safeSetItem("momo_day_" + dateStr, JSON.stringify(items)); }
   function loadMemo(dateStr) { return localStorage.getItem("momo_memo_" + dateStr) || ""; }
-  function saveMemo(dateStr, txt) { localStorage.setItem("momo_memo_" + dateStr, txt); }
+  function saveMemo(dateStr, txt) { return safeSetItem("momo_memo_" + dateStr, txt); }
 
   function loadStudyMins(dateStr) {
     var raw = localStorage.getItem("momo_time_" + dateStr);
@@ -1659,7 +2147,7 @@ button:active { transform: scale(.97); }
   function saveStudyMins(dateStr, mins) {
     var m = Math.max(0, Math.min(24 * 60, Math.round(mins || 0)));
     if (m === 0) localStorage.removeItem("momo_time_" + dateStr);
-    else localStorage.setItem("momo_time_" + dateStr, String(m));
+    else safeSetItem("momo_time_" + dateStr, String(m));
   }
   function fmtMins(mins) {
     if (!mins) return "0분";
@@ -1796,6 +2284,8 @@ button:active { transform: scale(.97); }
       list.appendChild(row);
     });
     document.getElementById("memoInput").value = loadMemo(d.date);
+    renderDayPhotoTags();
+    renderDayPhotos();
   }
 
   function renderPlannerCal() {
@@ -1859,6 +2349,298 @@ button:active { transform: scale(.97); }
   document.getElementById("memoInput").addEventListener("input", function () {
     saveMemo(DEFAULT_PLAN[selectedIdx].date, this.value);
   });
+
+  /* ====== Planner: today's wrong-note photos ====== */
+  var DAY_PHOTO_TAGS = [
+    { id: "언어논리", short: "언어논리", bg: "var(--t-lang-bg)", fg: "var(--t-lang-fg)" },
+    { id: "자료해석", short: "자료해석", bg: "var(--t-data-bg)", fg: "var(--t-data-fg)" },
+    { id: "상황판단", short: "상황판단", bg: "var(--t-situ-bg)", fg: "var(--t-situ-fg)" },
+    { id: "헌법", short: "헌법", bg: "var(--t-law-bg)", fg: "var(--t-law-fg)" },
+    { id: "기타", short: "기타", bg: "var(--t-etc-bg)", fg: "var(--t-etc-fg)" }
+  ];
+  var dayPhotoTag = "기타";
+  var MAX_DAY_PHOTOS = 40;
+  function tagStyle(tagId) {
+    for (var i = 0; i < DAY_PHOTO_TAGS.length; i++) if (DAY_PHOTO_TAGS[i].id === tagId) return DAY_PHOTO_TAGS[i];
+    return DAY_PHOTO_TAGS[DAY_PHOTO_TAGS.length - 1];
+  }
+  function getDayPhotos(dateStr) {
+    var raw = localStorage.getItem("wrong_note_photos_" + dateStr);
+    if (raw) {
+      try {
+        var a = JSON.parse(raw);
+        if (Array.isArray(a)) return a.filter(function (p) { return p && p.data; });
+      } catch (e) {}
+    }
+    return [];
+  }
+  function saveDayPhotos(dateStr, arr) {
+    if (!arr.length) { localStorage.removeItem("wrong_note_photos_" + dateStr); return true; }
+    return safeSetItem("wrong_note_photos_" + dateStr, JSON.stringify(arr));
+  }
+  function renderDayPhotoTags() {
+    var row = document.getElementById("dayPhotoTags");
+    row.innerHTML = "";
+    DAY_PHOTO_TAGS.forEach(function (t) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip" + (dayPhotoTag === t.id ? " active" : "");
+      b.textContent = t.short;
+      b.style.minHeight = "38px";
+      b.addEventListener("click", function () { dayPhotoTag = t.id; renderDayPhotoTags(); });
+      row.appendChild(b);
+    });
+  }
+  function renderDayPhotos() {
+    var d = DEFAULT_PLAN[selectedIdx];
+    var photos = getDayPhotos(d.date);
+    document.getElementById("dayPhotoTitle").textContent = d.date === todayStr() ? "📷 오늘의 오답노트 사진" : "📷 " + d.label + " 오답노트 사진";
+    document.getElementById("dayPhotoCount").textContent = photos.length ? photos.length + "장" : "";
+
+    var grid = document.getElementById("dayPhotoGrid");
+    grid.innerHTML = "";
+    if (!photos.length) {
+      var empty = document.createElement("div");
+      empty.className = "day-photo-empty";
+      empty.textContent = "아직 오답노트 사진이 없어요. 과목을 고르고 📷 사진 올리기로 찍어 둔 오답노트를 바로 올려 보세요.";
+      grid.appendChild(empty);
+      return;
+    }
+    photos.forEach(function (p, i) {
+      var tile = document.createElement("div");
+      tile.className = "day-photo-tile";
+
+      var tb = document.createElement("button");
+      tb.type = "button";
+      tb.className = "day-photo-thumb";
+      tb.setAttribute("aria-label", "오답노트 사진 크게 보기");
+      var im = document.createElement("img");
+      im.src = p.data;
+      im.alt = "오답노트 사진";
+      tb.appendChild(im);
+      tb.addEventListener("click", function () {
+        openLightbox(photos.map(function (x) {
+          var tg = tagStyle(x.tag);
+          return { src: x.data, caption: shortDate(d.date) + " · " + tg.short + (x.memo ? " · " + x.memo : "") };
+        }), i);
+      });
+
+      var xb = document.createElement("button");
+      xb.type = "button";
+      xb.className = "photo-x";
+      xb.setAttribute("aria-label", "사진 삭제");
+      xb.innerHTML = X_SVG;
+      xb.addEventListener("click", function () {
+        var cur = getDayPhotos(d.date);
+        cur.splice(i, 1);
+        saveDayPhotos(d.date, cur);
+        renderDayPhotos();
+      });
+
+      var meta = document.createElement("div");
+      meta.className = "day-photo-meta";
+      var tg = tagStyle(p.tag);
+      var pill = document.createElement("span");
+      pill.className = "photo-tag-pill";
+      pill.style.background = tg.bg;
+      pill.style.color = tg.fg;
+      pill.textContent = tg.short;
+      meta.appendChild(pill);
+      if (p.memo) {
+        var memo = document.createElement("span");
+        memo.className = "day-photo-memo";
+        memo.textContent = p.memo;
+        meta.appendChild(memo);
+      }
+
+      tile.appendChild(tb);
+      tile.appendChild(xb);
+      tile.appendChild(meta);
+      grid.appendChild(tile);
+    });
+  }
+  document.getElementById("dayPhotoInput").addEventListener("change", function (e) {
+    var files = e.target.files;
+    if (!files || !files.length) return;
+    var d = DEFAULT_PLAN[selectedIdx];
+    var tag = dayPhotoTag;
+    var memoEl = document.getElementById("dayPhotoMemo");
+    var memo = memoEl.value.trim();
+    compressMany(files).then(function (res) {
+      if (!res.photos.length) {
+        showToast("사진을 불러오지 못했어요. 스크린샷으로 다시 시도해 주세요.", true);
+        return;
+      }
+      var cur = getDayPhotos(d.date);
+      var room = Math.max(0, MAX_DAY_PHOTOS - cur.length);
+      var add = res.photos.slice(0, room);
+      if (!add.length) { showToast("하루에 사진은 " + MAX_DAY_PHOTOS + "장까지 저장할 수 있어요."); return; }
+      var now = Date.now();
+      add.forEach(function (dataUrl, i) {
+        cur.push({ id: now + "-" + i, data: dataUrl, tag: tag, memo: memo, ts: now + i });
+      });
+      if (saveDayPhotos(d.date, cur)) {
+        if (memo) memoEl.value = "";
+        renderDayPhotos();
+        if (res.failed) showToast("사진 " + res.failed + "장은 불러오지 못했어요. 스크린샷으로 다시 시도해 주세요.", true);
+        else if (res.photos.length > add.length) showToast("하루에 사진은 " + MAX_DAY_PHOTOS + "장까지 저장할 수 있어요.");
+        else showToast(add.length + "장 올렸어요 📷");
+      }
+    });
+    e.target.value = "";
+  });
+
+  /* ====== Photo gallery (모아보기) ====== */
+  function collectGalleryGroups() {
+    var groups = [];
+    var dayDates = [];
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k && k.indexOf("wrong_note_photos_") === 0) dayDates.push(k.slice("wrong_note_photos_".length));
+    }
+    dayDates.sort(function (a, b) { return a < b ? 1 : -1; });
+    var wNames = ["일", "월", "화", "수", "목", "금", "토"];
+    dayDates.forEach(function (ds) {
+      var arr = getDayPhotos(ds);
+      if (!arr.length) return;
+      var p = ds.split("-");
+      var label = ds;
+      if (p.length === 3) {
+        var dt = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+        label = Number(p[1]) + "/" + Number(p[2]) + " (" + wNames[dt.getDay()] + ")";
+      }
+      groups.push({
+        title: "📝 플래너 · " + label,
+        items: arr.map(function (x) {
+          var tg = tagStyle(x.tag);
+          return {
+            src: x.data,
+            caption: label + " · " + tg.short + (x.memo ? " · " + x.memo : ""),
+            tag: tg,
+            memo: x.memo || ""
+          };
+        })
+      });
+    });
+
+    var recGroups = [];
+    for (var j = 0; j < localStorage.length; j++) {
+      var key = localStorage.key(j);
+      if (!key || key.indexOf("rec_") !== 0) continue;
+      var parts = key.split("_");
+      if (parts.length < 4) continue;
+      var year = parts[1], subj = parts.slice(2, parts.length - 1).join("_"), round = parts[parts.length - 1];
+      var rec;
+      try { rec = JSON.parse(localStorage.getItem(key) || "null"); } catch (e) { rec = null; }
+      if (!rec || !Array.isArray(rec.wrongs)) continue;
+      var items = [];
+      rec.wrongs.forEach(function (w) {
+        if (!w || !Array.isArray(w.photos)) return;
+        var numTxt = (!w.num || w.num === "-") ? "사진" : (w.num.indexOf("번") !== -1 ? w.num : w.num + "번");
+        var sub = numTxt + (w.note ? " · " + w.note : "");
+        w.photos.forEach(function (src) {
+          if (!src) return;
+          items.push({ src: src, caption: year + "년 " + subj + " " + round + "회독 · " + sub, sub: sub });
+        });
+      });
+      if (items.length) {
+        recGroups.push({
+          year: Number(year) || 0,
+          subj: subj,
+          round: Number(round) || 0,
+          title: "📊 회독 · " + year + "년 " + subj + " " + round + "회독",
+          items: items
+        });
+      }
+    }
+    recGroups.sort(function (a, b) {
+      if (a.year !== b.year) return b.year - a.year;
+      if (a.subj !== b.subj) return a.subj < b.subj ? -1 : 1;
+      return b.round - a.round;
+    });
+    recGroups.forEach(function (g) { groups.push({ title: g.title, items: g.items }); });
+    return groups;
+  }
+  function renderGallery() {
+    var body = document.getElementById("galleryBody");
+    body.innerHTML = "";
+    var groups = collectGalleryGroups();
+    var total = 0;
+    groups.forEach(function (g) { total += g.items.length; });
+    if (!total) {
+      body.innerHTML = '<div class="day-photo-empty" style="margin-top:8px;">아직 모아 둔 오답노트 사진이 없어요.<br>📝 플래너의 오늘 화면이나 📊 회독의 오답 항목에서 사진을 올리면 여기에 모여요.</div>';
+      return;
+    }
+    var flat = [];
+    groups.forEach(function (g) { g.items.forEach(function (it) { flat.push(it); }); });
+    var summary = document.createElement("div");
+    summary.className = "quiet";
+    summary.style.fontSize = "12.5px";
+    summary.textContent = "사진 " + total + "장 · 탭하면 크게 볼 수 있어요";
+    body.appendChild(summary);
+    var offset = 0;
+    groups.forEach(function (g) {
+      var sec = document.createElement("div");
+      sec.className = "gal-group";
+      var h = document.createElement("h3");
+      h.className = "gal-group-title";
+      h.textContent = g.title + " · " + g.items.length + "장";
+      sec.appendChild(h);
+      var grid = document.createElement("div");
+      grid.className = "photo-grid";
+      g.items.forEach(function (it, idx) {
+        var tile = document.createElement("div");
+        tile.className = "day-photo-tile";
+        var tb = document.createElement("button");
+        tb.type = "button";
+        tb.className = "day-photo-thumb";
+        tb.setAttribute("aria-label", "오답노트 사진 크게 보기");
+        var im = document.createElement("img");
+        im.src = it.src;
+        im.alt = "오답노트 사진";
+        tb.appendChild(im);
+        tb.addEventListener("click", function () { openLightbox(flat, offset + idx); });
+        tile.appendChild(tb);
+        var meta = document.createElement("div");
+        meta.className = "day-photo-meta";
+        if (it.tag) {
+          var pill = document.createElement("span");
+          pill.className = "photo-tag-pill";
+          pill.style.background = it.tag.bg;
+          pill.style.color = it.tag.fg;
+          pill.textContent = it.tag.short;
+          meta.appendChild(pill);
+        }
+        var txt = it.memo || it.sub || "";
+        if (txt) {
+          var memo = document.createElement("span");
+          memo.className = "day-photo-memo";
+          memo.textContent = txt;
+          meta.appendChild(memo);
+        }
+        tile.appendChild(meta);
+        grid.appendChild(tile);
+      });
+      sec.appendChild(grid);
+      body.appendChild(sec);
+      offset += g.items.length;
+    });
+  }
+  function openGallery() {
+    renderGallery();
+    var g = document.getElementById("galleryModal");
+    g.classList.add("open");
+    g.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+  function closeGallery() {
+    var g = document.getElementById("galleryModal");
+    g.classList.remove("open");
+    g.setAttribute("aria-hidden", "true");
+    if (!document.getElementById("lightbox").classList.contains("open")) document.body.style.overflow = "";
+  }
+  document.getElementById("openGalleryBtn").addEventListener("click", openGallery);
+  document.getElementById("galleryCloseBtn").addEventListener("click", closeGallery);
 
   document.getElementById("editCancelBtn").addEventListener("click", function () { document.getElementById("editModal").classList.remove("open"); });
   document.getElementById("editSaveBtn").addEventListener("click", function () {
@@ -2008,7 +2790,7 @@ button:active { transform: scale(.97); }
   }
   function saveDiary(dStr, obj) {
     if (!obj.mood && !obj.good.trim() && !obj.fix.trim() && !obj.free.trim()) localStorage.removeItem("diary_" + dStr);
-    else localStorage.setItem("diary_" + dStr, JSON.stringify(obj));
+    else safeSetItem("diary_" + dStr, JSON.stringify(obj));
   }
 
   function renderDiary() {
@@ -2112,12 +2894,20 @@ button:active { transform: scale(.97); }
     reader.onload = function () {
       try {
         var obj = JSON.parse(String(reader.result || "{}"));
+        var failed = 0, count = 0;
         Object.keys(obj).forEach(function (k) {
-          if (typeof obj[k] === "string") localStorage.setItem(k, obj[k]);
+          if (typeof obj[k] === "string") {
+            count++;
+            if (!safeSetItem(k, obj[k])) failed++;
+          }
         });
         renderDday();
         setMainTab(mainTab);
-      } catch (err) {}
+        if (failed) showToast("저장 공간이 부족해 일부만 불러왔어요 (" + failed + "/" + count + ").", true);
+        else showToast(count + "개 항목을 불러왔어요 ✓");
+      } catch (err) {
+        showToast("백업 파일을 읽지 못했어요. 파일을 확인해 주세요.", true);
+      }
     };
     reader.readAsText(f);
     e.target.value = "";
