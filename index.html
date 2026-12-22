@@ -1930,7 +1930,23 @@ button:active { transform: scale(.97); }
     if (!rec.wrongs.length) {
       wrongList.innerHTML = '<div class="quiet" style="padding:4px 2px;">기록된 틀린 문항이 없어요.</div>';
     } else {
-      rec.wrongs.forEach(function (w, idx) {
+      var sortedWrongs = rec.wrongs.map(function (w, i) { return { w: w, idx: i }; }).sort(function (a, b) {
+        function parseOrd(num) {
+          if (num == null) return { n: Infinity, raw: "" };
+          var s = String(num).trim();
+          if (!s || s === "-") return { n: Infinity, raw: s };
+          var m = s.match(/(\d+(?:\.\d+)?)/);
+          return { n: m ? parseFloat(m[1]) : Infinity, raw: s };
+        }
+        var pa = parseOrd(a.w && a.w.num);
+        var pb = parseOrd(b.w && b.w.num);
+        if (pa.n !== pb.n) return pa.n - pb.n;
+        if (pa.raw !== pb.raw) return pa.raw.localeCompare(pb.raw, "ko", { numeric: true });
+        return a.idx - b.idx;
+      });
+      sortedWrongs.forEach(function (entry) {
+        var w = entry.w;
+        var idx = entry.idx;
         var item = document.createElement("div");
         item.className = "wrong-item";
 
@@ -2075,7 +2091,20 @@ button:active { transform: scale(.97); }
         box.innerHTML = '<div>이전(' + (hState.round - 1) + '회독) 틀린 문항</div>';
         var tags = document.createElement("div");
         tags.className = "prev-tags";
-        prevRec.wrongs.forEach(function (pw) {
+        var sortedPrev = prevRec.wrongs.slice().sort(function (a, b) {
+          function parseOrd(num) {
+            if (num == null) return { n: Infinity, raw: "" };
+            var s = String(num).trim();
+            if (!s || s === "-") return { n: Infinity, raw: s };
+            var m = s.match(/(\d+(?:\.\d+)?)/);
+            return { n: m ? parseFloat(m[1]) : Infinity, raw: s };
+          }
+          var pa = parseOrd(a && a.num);
+          var pb = parseOrd(b && b.num);
+          if (pa.n !== pb.n) return pa.n - pb.n;
+          return pa.raw.localeCompare(pb.raw, "ko", { numeric: true });
+        });
+        sortedPrev.forEach(function (pw) {
           var t = document.createElement("span");
           t.className = "prev-tag";
           var pNum = (!pw.num || pw.num === "-") ? "사진" : (pw.num.indexOf("번") !== -1 ? pw.num : pw.num + "번");
