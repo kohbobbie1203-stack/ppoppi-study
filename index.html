@@ -997,7 +997,7 @@ button:active { transform: scale(.97); }
   <div id="secPlanner" style="display:none;flex-direction:column;gap:12px;">
     <section class="card">
       <div class="card-head" style="margin-bottom:6px;">
-        <h2 class="title">12/18 - 1/3 학습 계획표</h2>
+        <h2 class="title">12/18 - 1/4 학습 계획표</h2>
         <span class="quiet" id="progText">0 / 0 완료</span>
       </div>
       <div class="progress-row" style="margin-top:4px;">
@@ -1248,7 +1248,7 @@ button:active { transform: scale(.97); }
 <div class="modal-bg" id="resetModal">
   <div class="modal">
     <h3>플래너 초기화</h3>
-    <div class="quiet">12/18 ~ 1/3 계획표 체크 내역만 기본값으로 되돌릴까요? (회독 점수·순공 시간·일기는 그대로 남아요)</div>
+    <div class="quiet">12/18 ~ 1/4 계획표 체크 내역만 기본값으로 되돌릴까요? (회독 점수·순공 시간·일기는 그대로 남아요)</div>
     <div class="modal-btns">
       <button class="btn-ghost" id="resetCancelBtn" type="button">취소</button>
       <button class="btn-key" id="resetConfirmBtn" type="button">초기화</button>
@@ -2306,38 +2306,37 @@ button:active { transform: scale(.97); }
     ]},
     { date: "2026-12-22", label: "12/22 (화)", tag: "일찍 마무리", type: "early", items: [
       { id: "21-1", cat: "lang", text: "언논 5-6강", done: false },
-      { id: "21-2", cat: "situ", text: "상판 13-14강", done: false },
-      { id: "21-3", cat: "skill", text: "1회독 p.110-151", done: false }
+      { id: "21-2", cat: "situ", text: "상판 13-14강", done: false }
     ]},
     { date: "2026-12-23", label: "12/23 (수)", tag: "", type: "", items: [
       { id: "22-1", cat: "lang", text: "언논 7-8강", done: false },
       { id: "22-2", cat: "situ", text: "상판 15-16강", done: false },
       { id: "22-3", cat: "exam", text: "저녁 기출 · 자료 26", done: false },
-      { id: "22-4", cat: "skill", text: "1회독 p.152-203", done: false }
+      { id: "21-3", cat: "skill", text: "1회독 p.110-151", done: false }
     ]},
     { date: "2026-12-24", label: "12/24 (목)", tag: "", type: "", items: [
       { id: "23-1", cat: "lang", text: "언논 9-10강", done: false },
       { id: "23-2", cat: "situ", text: "상판 17-18강", done: false },
       { id: "23-3", cat: "exam", text: "저녁 기출 · 언논 25", done: false },
-      { id: "23-4", cat: "skill", text: "1회독 p.204-254", done: false }
+      { id: "22-4", cat: "skill", text: "1회독 p.152-203", done: false }
     ]},
     { date: "2026-12-25", label: "12/25 (금)", tag: "", type: "", items: [
       { id: "24-1", cat: "lang", text: "언논 11-12강", done: false },
       { id: "24-2", cat: "situ", text: "상판 19-20강", done: false },
       { id: "24-3", cat: "exam", text: "저녁 기출 · 상판 25", done: false },
-      { id: "24-4", cat: "skill", text: "1회독 p.255-313", done: false }
+      { id: "23-4", cat: "skill", text: "1회독 p.204-254", done: false }
     ]},
     { date: "2026-12-26", label: "12/26 (토)", tag: "", type: "", items: [
       { id: "25-1", cat: "lang", text: "언논 13-14강", done: false },
       { id: "25-2", cat: "situ", text: "상판 21-22강", done: false },
       { id: "25-3", cat: "exam", text: "저녁 기출 · 자료 25", done: false },
-      { id: "25-4", cat: "skill", text: "1회독 p.314~P2끝", done: false }
+      { id: "24-4", cat: "skill", text: "1회독 p.255-313", done: false }
     ]},
     { date: "2026-12-27", label: "12/27 (일)", tag: "", type: "", items: [
       { id: "26-1", cat: "lang", text: "언논 15-16강", done: false },
       { id: "26-2", cat: "situ", text: "상판 23-24강", done: false },
       { id: "26-3", cat: "exam", text: "저녁 기출 · 언논 24", done: false },
-      { id: "26-4", cat: "skill", text: "2회독 p.10-75", done: false }
+      { id: "25-4", cat: "skill", text: "1회독 p.314~P2끝", done: false }
     ]},
     { date: "2026-12-28", label: "12/28 (월)", tag: "휴식", type: "rest", items: [
       { id: "27-1", cat: "etc", text: "쉬는 날", done: false }
@@ -2346,32 +2345,35 @@ button:active { transform: scale(.97); }
       { id: "28-1", cat: "lang", text: "언논 17-18강", done: false },
       { id: "28-2", cat: "situ", text: "상판 5-6강", done: false },
       { id: "28-3", cat: "exam", text: "저녁 기출 · 상판 24", done: false },
-      { id: "28-4", cat: "skill", text: "2회독 p.76-151", done: false }
+      { id: "26-4", cat: "skill", text: "2회독 p.10-75", done: false }
     ]},
     { date: "2026-12-30", label: "12/30 (수)", tag: "", type: "", items: [
       { id: "29-1", cat: "lang", text: "언논 19-20강", done: false },
       { id: "29-2", cat: "situ", text: "상판 7-8강", done: false },
       { id: "29-3", cat: "exam", text: "저녁 기출 · 자료 24", done: false },
-      { id: "29-4", cat: "skill", text: "2회독 p.152-203", done: false }
+      { id: "28-4", cat: "skill", text: "2회독 p.76-151", done: false }
     ]},
     { date: "2026-12-31", label: "12/31 (목)", tag: "일찍 마무리", type: "early", items: [
       { id: "30-1", cat: "lang", text: "언논 21-22강", done: false },
-      { id: "30-2", cat: "skill", text: "2회독 p.204-254", done: false }
+      { id: "29-4", cat: "skill", text: "2회독 p.152-203", done: false }
     ]},
     { date: "2027-01-01", label: "1/1 (금)", tag: "", type: "", items: [
       { id: "31-1", cat: "lang", text: "언논 23-24강 완강", done: false },
       { id: "31-2", cat: "exam", text: "오전 기출 · 상판 23", done: false },
       { id: "31-3", cat: "exam", text: "저녁 기출 · 언논 23", done: false },
-      { id: "31-4", cat: "skill", text: "2회독 p.255-294", done: false }
+      { id: "30-2", cat: "skill", text: "2회독 p.204-254", done: false }
     ]},
     { date: "2027-01-02", label: "1/2 (토)", tag: "", type: "", items: [
       { id: "01-1", cat: "exam", text: "오전 기출 · 자료 23", done: false },
       { id: "01-2", cat: "exam", text: "저녁 기출 · 언논 22", done: false },
-      { id: "01-3", cat: "skill", text: "2회독 p.295-327", done: false }
+      { id: "31-4", cat: "skill", text: "2회독 p.255-294", done: false }
     ]},
-    { date: "2027-01-03", label: "1/3 (일)", tag: "마지막 날", type: "", items: [
+    { date: "2027-01-03", label: "1/3 (일)", tag: "", type: "", items: [
       { id: "02-1", cat: "exam", text: "오전 기출 · 상판 22", done: false },
       { id: "02-2", cat: "exam", text: "저녁 기출 · 자료 22", done: false },
+      { id: "01-3", cat: "skill", text: "2회독 p.295-327", done: false }
+    ]},
+    { date: "2027-01-04", label: "1/4 (월)", tag: "마지막 날", type: "", items: [
       { id: "02-3", cat: "skill", text: "2회독 p.328~P2끝", done: false }
     ]}
   ];
