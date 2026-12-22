@@ -651,6 +651,57 @@ button:active { transform: scale(.97); }
 .photo-add-btn:active { transform: scale(.97); }
 .photo-hint { font-size: 12.5px; }
 .wrong-photo-row { display: flex; align-items: center; gap: 8px; margin: -4px 0 10px; flex-wrap: wrap; }
+.wrong-status-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.wrong-status-btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  min-height: 36px; padding: 0 11px; border-radius: 999px;
+  background: var(--fill); color: var(--quiet);
+  font-size: 12.5px; font-weight: 700;
+  border: 1.5px solid transparent;
+  transition: transform 120ms ease-out, background 120ms ease-out, border-color 120ms ease-out;
+}
+.wrong-status-btn:active { transform: scale(.96); }
+.wrong-status-btn.active {
+  background: var(--pink-soft); color: var(--text); border-color: var(--key);
+}
+.wrong-item-status-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-top: 2px; }
+.wrong-item-status-btn {
+  display: inline-flex; align-items: center; gap: 3px;
+  min-height: 30px; padding: 0 9px; border-radius: 999px;
+  background: var(--card); color: var(--quiet);
+  font-size: 11.5px; font-weight: 600;
+  border: 1px solid rgba(90,62,43,.12);
+}
+.wrong-item-status-btn.active {
+  background: var(--pink-soft); color: var(--text); border-color: var(--key); font-weight: 700;
+}
+.wrong-status-pill {
+  display: inline-flex; align-items: center; gap: 2px;
+  padding: 2px 7px; border-radius: 999px;
+  background: var(--pink-soft); color: var(--text);
+  font-size: 11.5px; font-weight: 700; white-space: nowrap; flex: none;
+}
+.wrong-stats {
+  margin-top: 12px; padding: 12px; border-radius: 14px;
+  background: var(--fill); display: flex; flex-direction: column; gap: 8px;
+}
+.wrong-stats-head {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12.5px; font-weight: 800; color: var(--text);
+}
+.wrong-stats-sub { font-size: 11.5px; font-weight: 600; color: var(--quiet); }
+.wrong-stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.wrong-stat-card {
+  background: var(--card); border-radius: 11px; padding: 8px 6px;
+  display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center;
+}
+.wrong-stat-emoji { font-size: 16px; line-height: 1.2; }
+.wrong-stat-count { font-size: 16px; font-weight: 800; color: var(--text); line-height: 1.2; }
+.wrong-stat-label { font-size: 10.5px; font-weight: 600; color: var(--quiet); white-space: nowrap; }
+.wrong-stat-pct { font-size: 10.5px; font-weight: 700; color: var(--key); }
+.wrong-stats-bar { display: flex; height: 8px; border-radius: 999px; overflow: hidden; background: rgba(90,62,43,.08); }
+.wrong-stats-seg { height: 100%; transition: width 220ms ease-out; }
+.wrong-stats-foot { font-size: 11.5px; color: var(--quiet); display: flex; flex-wrap: wrap; gap: 6px 10px; }
 .wrong-pending { display: none; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
 .wrong-pending.open { display: flex; }
 .wrong-photos { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -919,6 +970,8 @@ button:active { transform: scale(.97); }
         </button>
       </form>
 
+      <div class="wrong-status-row" id="wrongStatusRow" aria-label="오답 유형 선택"></div>
+
       <div class="wrong-photo-row">
         <label class="photo-add-btn" id="wrongPhotoBtn">
           <input type="file" id="wrongPhotoInput" accept="image/*" multiple class="sr-file">
@@ -929,6 +982,7 @@ button:active { transform: scale(.97); }
       <div class="wrong-pending" id="wrongPendingPhotos"></div>
 
       <div class="wrong-list" id="wrongList"></div>
+      <div id="wrongStatsWrap"></div>
       <div id="prevWrongsWrap"></div>
     </section>
   </div>
@@ -1502,6 +1556,37 @@ button:active { transform: scale(.97); }
     round: 1
   };
 
+  /* Wrong-note status emoji tags */
+  var WRONG_STATUSES = [
+    { id: "time_solved", emoji: "⏱️✅", label: "시간부족→바로품", desc: "시간 없어서 못 풀었는데 바로 푼 거", color: "#E8A838" },
+    { id: "time_failed", emoji: "⏱️❌", label: "시간부족→못품", desc: "시간 없어서 못 풀었는데 다시 풀어도 못 푼 거", color: "#D96B52" },
+    { id: "solved_wrong", emoji: "❌", label: "풀고 틀림", desc: "풀었는데 틀린 거", color: "#8B5E44" }
+  ];
+  var pendingWrongStatus = "";
+  function getWrongStatus(id) {
+    for (var i = 0; i < WRONG_STATUSES.length; i++) {
+      if (WRONG_STATUSES[i].id === id) return WRONG_STATUSES[i];
+    }
+    return null;
+  }
+  function renderPendingWrongStatus() {
+    var row = document.getElementById("wrongStatusRow");
+    if (!row) return;
+    row.innerHTML = "";
+    WRONG_STATUSES.forEach(function (st) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "wrong-status-btn" + (pendingWrongStatus === st.id ? " active" : "");
+      b.title = st.desc;
+      b.textContent = st.emoji + " " + st.label;
+      b.addEventListener("click", function () {
+        pendingWrongStatus = (pendingWrongStatus === st.id) ? "" : st.id;
+        renderPendingWrongStatus();
+      });
+      row.appendChild(b);
+    });
+  }
+
   /* Wrong-note photos for the score editor */
   var MAX_WRONG_PHOTOS = 8;
   var pendingWrongPhotos = [];
@@ -1832,6 +1917,7 @@ button:active { transform: scale(.97); }
     document.getElementById("scoreLabel").textContent = hState.subj + " " + hState.round + "회독 점수";
     document.getElementById("scoreHint").textContent = hState.subj === "헌법" ? "60점 기준 Pass / Fail" : "0 ~ 100점";
     updatePassBadge(rec.score);
+    renderPendingWrongStatus();
 
     var wrongList = document.getElementById("wrongList");
     wrongList.innerHTML = "";
@@ -1871,9 +1957,36 @@ button:active { transform: scale(.97); }
           renderHoedokEditor();
         });
         row.appendChild(numBadge);
+        var stObj = w.status ? getWrongStatus(w.status) : null;
+        if (stObj) {
+          var stPill = document.createElement("span");
+          stPill.className = "wrong-status-pill";
+          stPill.textContent = stObj.emoji;
+          stPill.title = stObj.desc;
+          row.appendChild(stPill);
+        }
         row.appendChild(noteTa);
         row.appendChild(delBtn);
         item.appendChild(row);
+
+        var stRow = document.createElement("div");
+        stRow.className = "wrong-item-status-row";
+        WRONG_STATUSES.forEach(function (st) {
+          var sb = document.createElement("button");
+          sb.type = "button";
+          sb.className = "wrong-item-status-btn" + (w.status === st.id ? " active" : "");
+          sb.title = st.desc;
+          sb.textContent = st.emoji + " " + st.label;
+          sb.addEventListener("click", function () {
+            var cur = getRec(hState.year, hState.subj, hState.round);
+            if (!cur.wrongs[idx]) return;
+            cur.wrongs[idx].status = (cur.wrongs[idx].status === st.id) ? "" : st.id;
+            saveRec(hState.year, hState.subj, hState.round, cur);
+            renderHoedokEditor();
+          });
+          stRow.appendChild(sb);
+        });
+        item.appendChild(stRow);
 
         var photos = Array.isArray(w.photos) ? w.photos : [];
         var pWrap = document.createElement("div");
@@ -1944,6 +2057,8 @@ button:active { transform: scale(.97); }
       });
     }
 
+    renderWrongStats(rec);
+
     var prevWrap = document.getElementById("prevWrongsWrap");
     prevWrap.innerHTML = "";
     if (hState.round > 1) {
@@ -1958,13 +2073,110 @@ button:active { transform: scale(.97); }
           var t = document.createElement("span");
           t.className = "prev-tag";
           var pNum = (!pw.num || pw.num === "-") ? "사진" : (pw.num.indexOf("번") !== -1 ? pw.num : pw.num + "번");
-          t.textContent = pNum + (pw.note ? " · " + pw.note : "");
+          var pSt = pw.status ? getWrongStatus(pw.status) : null;
+          t.textContent = (pSt ? pSt.emoji + " " : "") + pNum + (pw.note ? " · " + pw.note : "");
           tags.appendChild(t);
         });
         box.appendChild(tags);
         prevWrap.appendChild(box);
       }
     }
+  }
+
+  function countWrongStatuses(wrongs) {
+    var counts = { time_solved: 0, time_failed: 0, solved_wrong: 0, none: 0 };
+    (wrongs || []).forEach(function (w) {
+      if (w && w.status && Object.prototype.hasOwnProperty.call(counts, w.status) && w.status !== "none") {
+        counts[w.status]++;
+      } else {
+        counts.none++;
+      }
+    });
+    return counts;
+  }
+
+  function renderWrongStats(curRec) {
+    var wrap = document.getElementById("wrongStatsWrap");
+    if (!wrap) return;
+    wrap.innerHTML = "";
+
+    var curCounts = countWrongStatuses(curRec.wrongs);
+    var curTotal = (curRec.wrongs || []).length;
+
+    var allCounts = { time_solved: 0, time_failed: 0, solved_wrong: 0, none: 0 };
+    var allTotal = 0;
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (!k || k.indexOf("rec_") !== 0) continue;
+      try {
+        var o = JSON.parse(localStorage.getItem(k));
+        if (o && Array.isArray(o.wrongs)) {
+          var c = countWrongStatuses(o.wrongs);
+          allCounts.time_solved += c.time_solved;
+          allCounts.time_failed += c.time_failed;
+          allCounts.solved_wrong += c.solved_wrong;
+          allCounts.none += c.none;
+          allTotal += o.wrongs.length;
+        }
+      } catch (e) {}
+    }
+
+    var box = document.createElement("div");
+    box.className = "wrong-stats";
+
+    var head = document.createElement("div");
+    head.className = "wrong-stats-head";
+    head.innerHTML = '<span>오답 유형 통계</span><span class="wrong-stats-sub">' + hState.subj + ' ' + hState.round + '회독 · 총 ' + curTotal + '개</span>';
+    box.appendChild(head);
+
+    var taggedTotal = curCounts.time_solved + curCounts.time_failed + curCounts.solved_wrong;
+    if (taggedTotal > 0) {
+      var bar = document.createElement("div");
+      bar.className = "wrong-stats-bar";
+      WRONG_STATUSES.forEach(function (st) {
+        var n = curCounts[st.id];
+        if (!n) return;
+        var seg = document.createElement("div");
+        seg.className = "wrong-stats-seg";
+        seg.style.width = ((n / taggedTotal) * 100).toFixed(1) + "%";
+        seg.style.background = st.color;
+        bar.appendChild(seg);
+      });
+      box.appendChild(bar);
+    }
+
+    var grid = document.createElement("div");
+    grid.className = "wrong-stats-grid";
+    WRONG_STATUSES.forEach(function (st) {
+      var n = curCounts[st.id];
+      var pct = taggedTotal > 0 ? Math.round((n / taggedTotal) * 100) : 0;
+      var card = document.createElement("div");
+      card.className = "wrong-stat-card";
+      card.innerHTML =
+        '<div class="wrong-stat-emoji">' + st.emoji + '</div>' +
+        '<div class="wrong-stat-count">' + n + '</div>' +
+        '<div class="wrong-stat-label">' + st.label + '</div>' +
+        '<div class="wrong-stat-pct">' + (taggedTotal > 0 ? pct + '%' : '-') + '</div>';
+      grid.appendChild(card);
+    });
+    box.appendChild(grid);
+
+    var foot = document.createElement("div");
+    foot.className = "wrong-stats-foot";
+    var footParts = [];
+    if (curCounts.none > 0) footParts.push("미분류 " + curCounts.none + "개");
+    if (allTotal > curTotal) {
+      footParts.push(
+        "전체 누적(" + allTotal + "개): " +
+        WRONG_STATUSES.map(function (st) { return st.emoji + " " + allCounts[st.id]; }).join(" · ")
+      );
+    }
+    if (footParts.length) {
+      foot.textContent = footParts.join("  |  ");
+      box.appendChild(foot);
+    }
+
+    wrap.appendChild(box);
   }
 
   function applyScoreInput(showSaved) {
@@ -2012,9 +2224,11 @@ button:active { transform: scale(.97); }
     if (!num && !note && !pendingWrongPhotos.length) return;
     var cur = getRec(hState.year, hState.subj, hState.round);
     var entry = { id: Date.now(), num: num || "-", note: note };
+    if (pendingWrongStatus) entry.status = pendingWrongStatus;
     if (pendingWrongPhotos.length) entry.photos = pendingWrongPhotos.slice();
     cur.wrongs.push(entry);
     if (!saveRec(hState.year, hState.subj, hState.round, cur)) return;
+    pendingWrongStatus = "";
     pendingWrongPhotos = [];
     numEl.value = "";
     noteEl.value = "";
