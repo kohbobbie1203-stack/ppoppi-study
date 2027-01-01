@@ -2270,22 +2270,29 @@ button:active { transform: scale(.97); }
       ? activeEntries
       : activeEntries.filter(function (e) { return normalizeCats(e.w).indexOf(wrongCatFilter) !== -1; });
 
-    /* 🚨 취약 유형 Top 3 자동 요약 배너 (전체 오답 기준) */
+    /* 🚨 취약 유형 Top 3 자동 요약 배너 (현재 과목 누적 기준 / 전체 보기에선 전체 누적 기준) */
     var topBanner = document.getElementById("wrongTopBanner");
     if (topBanner) {
       var allEntriesForBanner = collectAllWrongEntries();
+      var isAllScope = (wrongScope === "all");
+      var scopedForBanner = isAllScope
+        ? allEntriesForBanner
+        : allEntriesForBanner.filter(function (e) { return e.subj === hState.subj; });
+      var allowedCats = isAllScope ? null : getWrongCatsForSubj(hState.subj);
       var gCounts = {};
-      allEntriesForBanner.forEach(function (e) {
+      scopedForBanner.forEach(function (e) {
         normalizeCats(e.w).forEach(function (c) {
+          if (allowedCats && allowedCats.indexOf(c) === -1) return;
           gCounts[c] = (gCounts[c] || 0) + 1;
         });
       });
       var topCats = Object.keys(gCounts).map(function (c) { return { cat: c, n: gCounts[c] }; }).sort(function (a, b) { return b.n - a.n; }).slice(0, 3);
       if (topCats.length) {
         topBanner.style.display = "flex";
+        var bannerTitle = isAllScope ? "전체 취약 유형 Top " + topCats.length : hState.subj + " 취약 유형 Top " + topCats.length;
         topBanner.innerHTML =
           '<div class="wrong-top-banner-head">' +
-            '<span>🚨 취약 유형 Top ' + topCats.length + '</span>' +
+            '<span>🚨 ' + bannerTitle + '</span>' +
             '<span class="quiet" style="font-size:11px;">누르면 해당 유형만 보기</span>' +
           '</div>';
         var chipsWrap = document.createElement("div");
@@ -2296,8 +2303,6 @@ button:active { transform: scale(.97); }
           b.className = "wrong-top-chip";
           b.innerHTML = '<b>' + (i + 1) + '위</b> ' + tc.cat + ' <span class="quiet" style="font-size:11px;">' + tc.n + '회</span>';
           b.addEventListener("click", function () {
-            wrongScope = "all";
-            sessionStorage.setItem("ppoppi_wrong_scope", "all");
             wrongCatFilter = tc.cat;
             renderHoedokEditor();
           });
