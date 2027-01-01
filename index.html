@@ -764,6 +764,36 @@ button:active { transform: scale(.97); }
   display: flex; align-items: center; justify-content: space-between;
   flex-wrap: wrap; gap: 8px; margin: 4px 0 10px;
 }
+.wrong-toolbar-right { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.wrong-csv-btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  min-height: 34px; padding: 0 11px; border-radius: 999px;
+  background: var(--fill); color: var(--text);
+  font-size: 12px; font-weight: 700;
+  border: 1px solid rgba(99,102,194,.22);
+}
+.wrong-csv-btn:active { transform: scale(.96); }
+.wrong-top-banner {
+  display: flex; flex-direction: column; gap: 7px;
+  padding: 11px 13px; border-radius: 14px;
+  background: linear-gradient(135deg, var(--key-soft) 0%, var(--pink-soft) 100%);
+  border: 1px solid rgba(99,102,194,.2);
+  margin: 0 0 12px;
+}
+.wrong-top-banner-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  font-size: 12px; font-weight: 800; color: var(--key);
+}
+.wrong-top-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.wrong-top-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  min-height: 28px; padding: 0 10px; border-radius: 999px;
+  background: var(--card); color: var(--text);
+  font-size: 12px; font-weight: 700;
+  border: 1px solid rgba(99,102,194,.2);
+}
+.wrong-top-chip b { color: var(--key); font-weight: 800; }
+.wrong-top-chip:active { transform: scale(.96); }
 .wrong-seg { display: inline-flex; background: var(--fill); padding: 3px; border-radius: 999px; gap: 3px; }
 .wrong-seg-btn {
   min-height: 32px; padding: 0 11px; border-radius: 999px;
@@ -1112,14 +1142,19 @@ button:active { transform: scale(.97); }
       </div>
       <div class="wrong-pending" id="wrongPendingPhotos"></div>
 
+      <div class="wrong-top-banner" id="wrongTopBanner" style="display:none;"></div>
+
       <div class="wrong-toolbar" id="wrongToolbar">
         <div class="wrong-seg" role="tablist" aria-label="오답노트 보기 방식">
           <button type="button" class="wrong-seg-btn" id="wrongViewExcelBtn">📊 엑셀 표</button>
           <button type="button" class="wrong-seg-btn" id="wrongViewCardBtn">📋 카드</button>
         </div>
-        <div class="wrong-seg" role="tablist" aria-label="오답노트 범위">
-          <button type="button" class="wrong-seg-btn" id="wrongScopeCurBtn">현재 회독</button>
-          <button type="button" class="wrong-seg-btn" id="wrongScopeAllBtn">전체 보기</button>
+        <div class="wrong-toolbar-right">
+          <div class="wrong-seg" role="tablist" aria-label="오답노트 범위">
+            <button type="button" class="wrong-seg-btn" id="wrongScopeCurBtn">현재 회독</button>
+            <button type="button" class="wrong-seg-btn" id="wrongScopeAllBtn">전체 보기</button>
+          </div>
+          <button type="button" class="wrong-csv-btn" id="wrongCsvBtn" title="엑셀(CSV)로 내려받기">📥 CSV</button>
         </div>
       </div>
       <div class="wrong-filter-bar" id="wrongFilterBar" style="display:none;"></div>
@@ -2234,6 +2269,88 @@ button:active { transform: scale(.97); }
     var displayEntries = wrongCatFilter === "all"
       ? activeEntries
       : activeEntries.filter(function (e) { return normalizeCats(e.w).indexOf(wrongCatFilter) !== -1; });
+
+    /* 🚨 취약 유형 Top 3 자동 요약 배너 (전체 오답 기준) */
+    var topBanner = document.getElementById("wrongTopBanner");
+    if (topBanner) {
+      var allEntriesForBanner = collectAllWrongEntries();
+      var gCounts = {};
+      allEntriesForBanner.forEach(function (e) {
+        normalizeCats(e.w).forEach(function (c) {
+          gCounts[c] = (gCounts[c] || 0) + 1;
+        });
+      });
+      var topCats = Object.keys(gCounts).map(function (c) { return { cat: c, n: gCounts[c] }; }).sort(function (a, b) { return b.n - a.n; }).slice(0, 3);
+      if (topCats.length) {
+        topBanner.style.display = "flex";
+        topBanner.innerHTML =
+          '<div class="wrong-top-banner-head">' +
+            '<span>🚨 취약 유형 Top ' + topCats.length + '</span>' +
+            '<span class="quiet" style="font-size:11px;">누르면 해당 유형만 보기</span>' +
+          '</div>';
+        var chipsWrap = document.createElement("div");
+        chipsWrap.className = "wrong-top-chips";
+        topCats.forEach(function (tc, i) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "wrong-top-chip";
+          b.innerHTML = '<b>' + (i + 1) + '위</b> ' + tc.cat + ' <span class="quiet" style="font-size:11px;">' + tc.n + '회</span>';
+          b.addEventListener("click", function () {
+            wrongScope = "all";
+            sessionStorage.setItem("ppoppi_wrong_scope", "all");
+            wrongCatFilter = tc.cat;
+            renderHoedokEditor();
+          });
+          chipsWrap.appendChild(b);
+        });
+        topBanner.appendChild(chipsWrap);
+      } else {
+        topBanner.style.display = "none";
+        topBanner.innerHTML = "";
+      }
+    }
+
+    /* 📥 엑셀(CSV) 다운로드 (UTF-8 BOM으로 한글 깨짐 방지) */
+    var csvBtn = document.getElementById("wrongCsvBtn");
+    if (csvBtn) {
+      csvBtn.onclick = function () {
+        var rowsData = (wrongScope === "all") ? collectAllWrongEntries() : displayEntries;
+        if (!rowsData.length) {
+          showToast("내려받을 오답 기록이 없어요.");
+          return;
+        }
+        function escCsv(val) {
+          var s = String(val == null ? "" : val);
+          return '"' + s.replace(/"/g, '""').replace(/\r?\n/g, " ") + '"';
+        }
+        var lines = [["연도", "과목", "회독", "번호", "상태", "카테고리", "틀린 이유·피드백"].map(escCsv).join(",")];
+        rowsData.forEach(function (e) {
+          var w = e.w || {};
+          var stObj = w.status ? getWrongStatus(w.status) : null;
+          var stText = stObj ? (stObj.emoji + " " + stObj.label) : "";
+          var catsText = normalizeCats(w).join(" / ");
+          lines.push([
+            e.year + "년",
+            e.subj,
+            e.round + "회독",
+            (!w.num || w.num === "-") ? "" : w.num,
+            stText,
+            catsText,
+            w.note || ""
+          ].map(escCsv).join(","));
+        });
+        var blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "뽀삐-오답노트-" + todayStr() + ".csv";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        showToast("엑셀(CSV) 파일로 저장했어요!");
+      };
+    }
 
     var wrongList = document.getElementById("wrongList");
     wrongList.innerHTML = "";
