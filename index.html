@@ -708,6 +708,123 @@ button:active { transform: scale(.97); }
 .wrong-stats-bar { display: flex; height: 8px; border-radius: 999px; overflow: hidden; background: rgba(90,62,43,.08); }
 .wrong-stats-seg { height: 100%; transition: width 220ms ease-out; }
 .wrong-stats-foot { font-size: 11.5px; color: var(--quiet); display: flex; flex-wrap: wrap; gap: 6px 10px; }
+
+/* Wrong-note multi-select categories */
+.wrong-cat-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 10px; }
+.wrong-cat-label { font-size: 11.5px; font-weight: 700; color: var(--quiet); margin-right: 2px; flex: none; }
+.wrong-cat-btn {
+  display: inline-flex; align-items: center; gap: 3px;
+  min-height: 32px; padding: 0 10px; border-radius: 999px;
+  background: var(--fill); color: var(--quiet);
+  font-size: 12px; font-weight: 700;
+  border: 1.5px solid transparent;
+  transition: transform 120ms ease-out, background 120ms ease-out, border-color 120ms ease-out;
+}
+.wrong-cat-btn:active { transform: scale(.96); }
+.wrong-cat-btn.active {
+  background: #EFE3D2; color: #5A3E2B; border-color: #9A6B4A;
+}
+.wrong-item-cat-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.wrong-item-cat-btn {
+  display: inline-flex; align-items: center;
+  min-height: 26px; padding: 0 8px; border-radius: 999px;
+  background: var(--card); color: var(--quiet);
+  font-size: 11px; font-weight: 600;
+  border: 1px solid rgba(90,62,43,.14);
+}
+.wrong-item-cat-btn.active {
+  background: #EFE3D2; color: #5A3E2B; border-color: #9A6B4A; font-weight: 700;
+}
+.wrong-cat-pill {
+  display: inline-flex; align-items: center;
+  padding: 2px 7px; border-radius: 999px;
+  background: #EFE3D2; color: #5A3E2B;
+  font-size: 11px; font-weight: 700; white-space: nowrap;
+}
+
+/* Category stats bar list */
+.cat-stats-section {
+  margin-top: 8px; padding-top: 10px;
+  border-top: 1px dashed rgba(90,62,43,.16);
+  display: flex; flex-direction: column; gap: 7px;
+}
+.cat-stats-head {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12px; font-weight: 800; color: var(--text);
+}
+.cat-stat-row { display: flex; flex-direction: column; gap: 3px; }
+.cat-stat-top { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; font-weight: 700; }
+.cat-stat-name { color: var(--text); }
+.cat-stat-val { color: var(--key); font-variant-numeric: tabular-nums; }
+.cat-stat-track { height: 7px; border-radius: 999px; background: rgba(90,62,43,.09); overflow: hidden; }
+.cat-stat-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #9A6B4A 0%, #D99B66 100%); transition: width 220ms ease-out; }
+
+/* Wrong-note Excel table view */
+.wrong-toolbar {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 8px; margin: 4px 0 10px;
+}
+.wrong-seg { display: inline-flex; background: var(--fill); padding: 3px; border-radius: 999px; gap: 3px; }
+.wrong-seg-btn {
+  min-height: 32px; padding: 0 11px; border-radius: 999px;
+  font-size: 12px; font-weight: 700; color: var(--quiet);
+}
+.wrong-seg-btn.active { background: var(--card); color: var(--text); box-shadow: 0 1px 2px rgba(90,62,43,.10); }
+.wrong-filter-bar { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 8px; }
+.wrong-filter-chip {
+  min-height: 28px; padding: 0 10px; border-radius: 999px;
+  background: var(--fill); color: var(--quiet);
+  font-size: 11.5px; font-weight: 700; border: 1px solid transparent;
+}
+.wrong-filter-chip.active { background: var(--key); color: #fff; }
+.wrong-excel-wrap {
+  width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  border: 1px solid rgba(90,62,43,.18); border-radius: 12px; background: var(--card);
+}
+.wrong-excel {
+  width: 100%; min-width: 580px; border-collapse: collapse;
+  font-size: 12.5px; color: var(--text);
+}
+.wrong-excel thead th {
+  position: sticky; top: 0; z-index: 1;
+  background: #F1E8DB; color: #5A3E2B;
+  font-weight: 800; font-size: 11.5px; text-align: left;
+  padding: 9px 8px; border-bottom: 1.5px solid rgba(90,62,43,.22);
+  border-right: 1px solid rgba(90,62,43,.12); white-space: nowrap;
+}
+.wrong-excel thead th:last-child { border-right: 0; }
+.wrong-excel tbody td {
+  padding: 7px 8px; vertical-align: top;
+  border-bottom: 1px solid rgba(90,62,43,.11);
+  border-right: 1px solid rgba(90,62,43,.09);
+  line-height: 1.4;
+}
+.wrong-excel tbody td:last-child { border-right: 0; }
+.wrong-excel tbody tr:nth-child(even) td { background: rgba(248,243,234,.55); }
+.wrong-excel tbody tr:last-child td { border-bottom: 0; }
+.excel-num-cell { font-weight: 800; color: var(--key); white-space: nowrap; text-align: center; }
+.excel-meta-cell { white-space: nowrap; font-size: 11.5px; color: var(--quiet); font-weight: 600; }
+.excel-subj-badge {
+  display: inline-block; padding: 2px 6px; border-radius: 6px;
+  background: var(--fill); color: var(--text); font-size: 11px; font-weight: 700; white-space: nowrap;
+}
+.excel-status-select {
+  min-height: 30px; padding: 2px 6px; border-radius: 8px;
+  border: 1px solid rgba(90,62,43,.16); background: var(--card);
+  font-size: 12px; font-weight: 700; color: var(--text); max-width: 110px;
+}
+.excel-cats-cell { display: flex; flex-wrap: wrap; gap: 4px; min-width: 150px; }
+.excel-note-ta {
+  width: 100%; min-width: 160px; border: 1px solid transparent; border-radius: 6px;
+  background: transparent; font-size: 12.5px; line-height: 1.4;
+  resize: vertical; outline: none; padding: 3px 5px; font-family: inherit;
+}
+.excel-note-ta:focus { border-color: var(--key); background: #fff; }
+.excel-del-btn {
+  min-width: 30px; min-height: 30px; border-radius: 8px; color: var(--quiet);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.excel-del-btn:active { background: var(--fill); }
 .wrong-pending { display: none; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
 .wrong-pending.open { display: flex; }
 .wrong-photos { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -977,6 +1094,7 @@ button:active { transform: scale(.97); }
       </form>
 
       <div class="wrong-status-row" id="wrongStatusRow" aria-label="오답 유형 선택"></div>
+      <div class="wrong-cat-row" id="wrongCatRow" aria-label="오답 카테고리 복수 선택"></div>
 
       <div class="wrong-photo-row">
         <label class="photo-add-btn" id="wrongPhotoBtn">
@@ -986,6 +1104,18 @@ button:active { transform: scale(.97); }
         <span class="photo-hint quiet" id="wrongPhotoHint">오답노트 사진을 함께 첨부할 수 있어요</span>
       </div>
       <div class="wrong-pending" id="wrongPendingPhotos"></div>
+
+      <div class="wrong-toolbar" id="wrongToolbar">
+        <div class="wrong-seg" role="tablist" aria-label="오답노트 보기 방식">
+          <button type="button" class="wrong-seg-btn" id="wrongViewExcelBtn">📊 엑셀 표</button>
+          <button type="button" class="wrong-seg-btn" id="wrongViewCardBtn">📋 카드</button>
+        </div>
+        <div class="wrong-seg" role="tablist" aria-label="오답노트 범위">
+          <button type="button" class="wrong-seg-btn" id="wrongScopeCurBtn">현재 회독</button>
+          <button type="button" class="wrong-seg-btn" id="wrongScopeAllBtn">전체 보기</button>
+        </div>
+      </div>
+      <div class="wrong-filter-bar" id="wrongFilterBar" style="display:none;"></div>
 
       <div class="wrong-list" id="wrongList"></div>
       <div id="wrongStatsWrap"></div>
@@ -997,7 +1127,7 @@ button:active { transform: scale(.97); }
   <div id="secPlanner" style="display:none;flex-direction:column;gap:12px;">
     <section class="card">
       <div class="card-head" style="margin-bottom:6px;">
-        <h2 class="title">12/18 - 1/4 학습 계획표</h2>
+        <h2 class="title">1/1 - 1/4 학습 계획표</h2>
         <span class="quiet" id="progText">0 / 0 완료</span>
       </div>
       <div class="progress-row" style="margin-top:4px;">
@@ -1439,6 +1569,22 @@ button:active { transform: scale(.97); }
     if (e.key === "Escape" && document.getElementById("galleryModal").classList.contains("open")) closeGallery();
   });
 
+  /* One-time reset requested 2027-01-01: wipe planner & study time ONLY, KEEP wrong-note records (rec_*, rounds_*, years_list, diary_*, wrong_note_photos_*) */
+  (function () {
+    var FLAG = "momo_reset_20270101_v1";
+    if (localStorage.getItem(FLAG)) return;
+    var toRemove = [];
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (!k) continue;
+      if (k.indexOf("momo_day_") === 0 || k.indexOf("momo_memo_") === 0 || k.indexOf("momo_time_") === 0) {
+        toRemove.push(k);
+      }
+    }
+    toRemove.forEach(function (k) { localStorage.removeItem(k); });
+    safeSetItem(FLAG, "1");
+  })();
+
   /* ====== Main Tab Navigation ====== */
   var mainTab = sessionStorage.getItem("ppoppi_main_tab") || "hoedok";
   var secMap = {
@@ -1570,12 +1716,36 @@ button:active { transform: scale(.97); }
     { id: "time_failed", emoji: "⏱️❌", label: "시간부족→못품", desc: "시간 없어서 못 풀었는데 다시 풀어도 못 푼 거", color: "#D96B52" },
     { id: "solved_wrong", emoji: "❌", label: "풀고 틀림", desc: "풀었는데 틀린 거", color: "#8B5E44" }
   ];
+  var WRONG_CATS_BY_SUBJ = {
+    "언어논리": ["독해", "논리퀴즈", "추론", "1지문 2문항"],
+    "상황판단": ["상황이해", "법적판단", "수리퀴즈", "논리퍼즐", "1지문 2문항"]
+  };
   var pendingWrongStatus = "";
+  var pendingWrongCats = [];
+  var wrongViewMode = sessionStorage.getItem("ppoppi_wrong_view") || "excel";
+  var wrongScope = sessionStorage.getItem("ppoppi_wrong_scope") || "cur";
+  var wrongCatFilter = "all";
+
   function getWrongStatus(id) {
     for (var i = 0; i < WRONG_STATUSES.length; i++) {
       if (WRONG_STATUSES[i].id === id) return WRONG_STATUSES[i];
     }
     return null;
+  }
+  function getWrongCatsForSubj(subj) {
+    return WRONG_CATS_BY_SUBJ[subj] || [];
+  }
+  function normalizeCats(w) {
+    if (!w) return [];
+    if (Array.isArray(w.cats)) return w.cats.filter(function (c) { return typeof c === "string" && c.trim(); });
+    return [];
+  }
+  function parseNumOrd(num) {
+    if (num == null) return { n: Infinity, raw: "" };
+    var s = String(num).trim();
+    if (!s || s === "-") return { n: Infinity, raw: s };
+    var m = s.match(/(\d+(?:\.\d+)?)/);
+    return { n: m ? parseFloat(m[1]) : Infinity, raw: s };
   }
   function renderPendingWrongStatus() {
     var row = document.getElementById("wrongStatusRow");
@@ -1590,6 +1760,32 @@ button:active { transform: scale(.97); }
       b.addEventListener("click", function () {
         pendingWrongStatus = (pendingWrongStatus === st.id) ? "" : st.id;
         renderPendingWrongStatus();
+      });
+      row.appendChild(b);
+    });
+  }
+  function renderPendingWrongCats() {
+    var row = document.getElementById("wrongCatRow");
+    if (!row) return;
+    var cats = getWrongCatsForSubj(hState.subj);
+    if (!cats.length) {
+      row.innerHTML = "";
+      row.style.display = "none";
+      return;
+    }
+    row.style.display = "flex";
+    row.innerHTML = '<span class="wrong-cat-label">유형(복수)</span>';
+    cats.forEach(function (c) {
+      var active = pendingWrongCats.indexOf(c) !== -1;
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "wrong-cat-btn" + (active ? " active" : "");
+      b.textContent = c;
+      b.addEventListener("click", function () {
+        var pos = pendingWrongCats.indexOf(c);
+        if (pos === -1) pendingWrongCats.push(c);
+        else pendingWrongCats.splice(pos, 1);
+        renderPendingWrongCats();
       });
       row.appendChild(b);
     });
@@ -1873,6 +2069,8 @@ button:active { transform: scale(.97); }
     var curTarget = wrongTargetKey();
     if (pendingWrongTarget !== curTarget) {
       if (pendingWrongPhotos.length) { pendingWrongPhotos = []; showToast("과목·회독이 바뀌어 첨부 대기 사진을 비웠어요."); }
+      pendingWrongCats = [];
+      wrongCatFilter = "all";
       pendingWrongTarget = curTarget;
     }
     renderPendingWrongPhotos();
@@ -1926,27 +2124,241 @@ button:active { transform: scale(.97); }
     document.getElementById("scoreHint").textContent = hState.subj === "헌법" ? "60점 기준 Pass / Fail" : "0 ~ 100점";
     updatePassBadge(rec.score);
     renderPendingWrongStatus();
+    renderPendingWrongCats();
 
-    var wrongList = document.getElementById("wrongList");
-    wrongList.innerHTML = "";
-    if (!rec.wrongs.length) {
-      wrongList.innerHTML = '<div class="quiet" style="padding:4px 2px;">기록된 틀린 문항이 없어요.</div>';
+    var vExcelBtn = document.getElementById("wrongViewExcelBtn");
+    var vCardBtn = document.getElementById("wrongViewCardBtn");
+    var sCurBtn = document.getElementById("wrongScopeCurBtn");
+    var sAllBtn = document.getElementById("wrongScopeAllBtn");
+    if (vExcelBtn && vCardBtn) {
+      vExcelBtn.classList.toggle("active", wrongViewMode === "excel");
+      vCardBtn.classList.toggle("active", wrongViewMode === "card");
+      vExcelBtn.onclick = function () { wrongViewMode = "excel"; sessionStorage.setItem("ppoppi_wrong_view", "excel"); renderHoedokEditor(); };
+      vCardBtn.onclick = function () { wrongViewMode = "card"; sessionStorage.setItem("ppoppi_wrong_view", "card"); renderHoedokEditor(); };
+    }
+    if (sCurBtn && sAllBtn) {
+      sCurBtn.classList.toggle("active", wrongScope === "cur");
+      sAllBtn.classList.toggle("active", wrongScope === "all");
+      sCurBtn.onclick = function () { wrongScope = "cur"; sessionStorage.setItem("ppoppi_wrong_scope", "cur"); wrongCatFilter = "all"; renderHoedokEditor(); };
+      sAllBtn.onclick = function () { wrongScope = "all"; sessionStorage.setItem("ppoppi_wrong_scope", "all"); wrongCatFilter = "all"; renderHoedokEditor(); };
+    }
+
+    function collectAllWrongEntries() {
+      var list = [];
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (!k || k.indexOf("rec_") !== 0) continue;
+        var rest = k.slice(4);
+        var parts = rest.split("_");
+        if (parts.length < 3) continue;
+        var yr = parts[0];
+        var rd = Number(parts[parts.length - 1]);
+        var sj = parts.slice(1, parts.length - 1).join("_");
+        try {
+          var o = JSON.parse(localStorage.getItem(k));
+          if (o && Array.isArray(o.wrongs)) {
+            o.wrongs.forEach(function (w, idx) {
+              list.push({ year: yr, subj: sj, round: rd, idx: idx, w: w });
+            });
+          }
+        } catch (e) {}
+      }
+      list.sort(function (a, b) {
+        if (a.year !== b.year) return String(b.year).localeCompare(String(a.year));
+        if (a.subj !== b.subj) return a.subj.localeCompare(b.subj, "ko");
+        if (a.round !== b.round) return a.round - b.round;
+        var pa = parseNumOrd(a.w && a.w.num);
+        var pb = parseNumOrd(b.w && b.w.num);
+        if (pa.n !== pb.n) return pa.n - pb.n;
+        return pa.raw.localeCompare(pb.raw, "ko", { numeric: true });
+      });
+      return list;
+    }
+
+    var activeEntries;
+    if (wrongScope === "all") {
+      activeEntries = collectAllWrongEntries();
     } else {
-      var sortedWrongs = rec.wrongs.map(function (w, i) { return { w: w, idx: i }; }).sort(function (a, b) {
-        function parseOrd(num) {
-          if (num == null) return { n: Infinity, raw: "" };
-          var s = String(num).trim();
-          if (!s || s === "-") return { n: Infinity, raw: s };
-          var m = s.match(/(\d+(?:\.\d+)?)/);
-          return { n: m ? parseFloat(m[1]) : Infinity, raw: s };
-        }
-        var pa = parseOrd(a.w && a.w.num);
-        var pb = parseOrd(b.w && b.w.num);
+      activeEntries = rec.wrongs.map(function (w, i) {
+        return { year: hState.year, subj: hState.subj, round: hState.round, idx: i, w: w };
+      }).sort(function (a, b) {
+        var pa = parseNumOrd(a.w && a.w.num);
+        var pb = parseNumOrd(b.w && b.w.num);
         if (pa.n !== pb.n) return pa.n - pb.n;
         if (pa.raw !== pb.raw) return pa.raw.localeCompare(pb.raw, "ko", { numeric: true });
         return a.idx - b.idx;
       });
-      sortedWrongs.forEach(function (entry) {
+    }
+
+    /* Filter chips */
+    var filterBar = document.getElementById("wrongFilterBar");
+    var filterCats = [];
+    if (wrongScope === "all") {
+      ["독해", "논리퀴즈", "추론", "상황이해", "법적판단", "수리퀴즈", "논리퍼즐", "1지문 2문항"].forEach(function (c) {
+        if (filterCats.indexOf(c) === -1) filterCats.push(c);
+      });
+    } else {
+      filterCats = getWrongCatsForSubj(hState.subj).slice();
+    }
+    if (filterBar && filterCats.length) {
+      filterBar.style.display = "flex";
+      filterBar.innerHTML = "";
+      var allChip = document.createElement("button");
+      allChip.type = "button";
+      allChip.className = "wrong-filter-chip" + (wrongCatFilter === "all" ? " active" : "");
+      allChip.textContent = "전체 (" + activeEntries.length + ")";
+      allChip.addEventListener("click", function () { wrongCatFilter = "all"; renderHoedokEditor(); });
+      filterBar.appendChild(allChip);
+      filterCats.forEach(function (c) {
+        var cnt = activeEntries.filter(function (e) { return normalizeCats(e.w).indexOf(c) !== -1; }).length;
+        var cb = document.createElement("button");
+        cb.type = "button";
+        cb.className = "wrong-filter-chip" + (wrongCatFilter === c ? " active" : "");
+        cb.textContent = c + (cnt ? " " + cnt : "");
+        cb.addEventListener("click", function () { wrongCatFilter = (wrongCatFilter === c ? "all" : c); renderHoedokEditor(); });
+        filterBar.appendChild(cb);
+      });
+    } else if (filterBar) {
+      filterBar.style.display = "none";
+      filterBar.innerHTML = "";
+    }
+
+    var displayEntries = wrongCatFilter === "all"
+      ? activeEntries
+      : activeEntries.filter(function (e) { return normalizeCats(e.w).indexOf(wrongCatFilter) !== -1; });
+
+    var wrongList = document.getElementById("wrongList");
+    wrongList.innerHTML = "";
+    if (!displayEntries.length) {
+      wrongList.innerHTML = '<div class="quiet" style="padding:8px 2px;">기록된 틀린 문항이 없어요.</div>';
+    } else if (wrongViewMode === "excel") {
+      var wrap = document.createElement("div");
+      wrap.className = "wrong-excel-wrap";
+      var tbl = document.createElement("table");
+      tbl.className = "wrong-excel";
+      var showMeta = (wrongScope === "all");
+      tbl.innerHTML =
+        '<thead><tr>' +
+        (showMeta ? '<th>연도·회독</th><th>과목</th>' : '') +
+        '<th style="text-align:center;">번호</th>' +
+        '<th>상태</th>' +
+        '<th>카테고리 (복수)</th>' +
+        '<th>틀린 이유 · 피드백</th>' +
+        '<th style="text-align:center;">삭제</th>' +
+        '</tr></thead>';
+      var tbody = document.createElement("tbody");
+      displayEntries.forEach(function (entry) {
+        var w = entry.w;
+        var tr = document.createElement("tr");
+
+        if (showMeta) {
+          var tdMeta = document.createElement("td");
+          tdMeta.className = "excel-meta-cell";
+          tdMeta.textContent = String(entry.year).slice(-2) + "년 " + entry.round + "회";
+          tr.appendChild(tdMeta);
+
+          var tdSubj = document.createElement("td");
+          tdSubj.innerHTML = '<span class="excel-subj-badge">' + entry.subj.replace("언어논리", "언어").replace("자료해석", "자료").replace("상황판단", "상황") + '</span>';
+          tr.appendChild(tdSubj);
+        }
+
+        var tdNum = document.createElement("td");
+        tdNum.className = "excel-num-cell";
+        tdNum.textContent = (!w.num || w.num === "-") ? "-" : (String(w.num).indexOf("번") !== -1 ? w.num : w.num + "번");
+        tr.appendChild(tdNum);
+
+        var tdSt = document.createElement("td");
+        var sel = document.createElement("select");
+        sel.className = "excel-status-select";
+        var opt0 = document.createElement("option");
+        opt0.value = ""; opt0.textContent = "선택 안 함";
+        sel.appendChild(opt0);
+        WRONG_STATUSES.forEach(function (st) {
+          var op = document.createElement("option");
+          op.value = st.id;
+          op.textContent = st.emoji + " " + st.label;
+          sel.appendChild(op);
+        });
+        sel.value = w.status || "";
+        sel.addEventListener("change", function () {
+          var cur = getRec(entry.year, entry.subj, entry.round);
+          if (!cur.wrongs[entry.idx]) return;
+          cur.wrongs[entry.idx].status = sel.value;
+          saveRec(entry.year, entry.subj, entry.round, cur);
+          renderWrongStats(getRec(hState.year, hState.subj, hState.round));
+        });
+        tdSt.appendChild(sel);
+        tr.appendChild(tdSt);
+
+        var tdCat = document.createElement("td");
+        var subjCats = getWrongCatsForSubj(entry.subj);
+        var wCats = normalizeCats(w);
+        if (subjCats.length) {
+          var cWrap = document.createElement("div");
+          cWrap.className = "excel-cats-cell";
+          subjCats.forEach(function (c) {
+            var cb = document.createElement("button");
+            cb.type = "button";
+            cb.className = "wrong-item-cat-btn" + (wCats.indexOf(c) !== -1 ? " active" : "");
+            cb.textContent = c;
+            cb.addEventListener("click", function () {
+              var cur = getRec(entry.year, entry.subj, entry.round);
+              if (!cur.wrongs[entry.idx]) return;
+              var arr = normalizeCats(cur.wrongs[entry.idx]).slice();
+              var pos = arr.indexOf(c);
+              if (pos === -1) arr.push(c);
+              else arr.splice(pos, 1);
+              cur.wrongs[entry.idx].cats = arr;
+              saveRec(entry.year, entry.subj, entry.round, cur);
+              renderHoedokEditor();
+            });
+            cWrap.appendChild(cb);
+          });
+          tdCat.appendChild(cWrap);
+        } else {
+          tdCat.innerHTML = '<span class="quiet" style="font-size:11px;">-</span>';
+        }
+        tr.appendChild(tdCat);
+
+        var tdNote = document.createElement("td");
+        var ta = document.createElement("textarea");
+        ta.className = "excel-note-ta";
+        ta.rows = 2;
+        ta.placeholder = "피드백 입력...";
+        ta.value = w.note || "";
+        ta.addEventListener("change", function () {
+          var cur = getRec(entry.year, entry.subj, entry.round);
+          if (cur.wrongs[entry.idx]) {
+            cur.wrongs[entry.idx].note = ta.value;
+            saveRec(entry.year, entry.subj, entry.round, cur);
+          }
+        });
+        tdNote.appendChild(ta);
+        tr.appendChild(tdNote);
+
+        var tdDel = document.createElement("td");
+        tdDel.style.textAlign = "center";
+        var dBtn = document.createElement("button");
+        dBtn.type = "button";
+        dBtn.className = "excel-del-btn";
+        dBtn.setAttribute("aria-label", "삭제");
+        dBtn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>';
+        dBtn.addEventListener("click", function () {
+          var cur = getRec(entry.year, entry.subj, entry.round);
+          cur.wrongs.splice(entry.idx, 1);
+          saveRec(entry.year, entry.subj, entry.round, cur);
+          renderHoedokEditor();
+        });
+        tdDel.appendChild(dBtn);
+        tr.appendChild(tdDel);
+
+        tbody.appendChild(tr);
+      });
+      tbl.appendChild(tbody);
+      wrap.appendChild(tbl);
+      wrongList.appendChild(wrap);
+    } else {
+      displayEntries.forEach(function (entry) {
         var w = entry.w;
         var idx = entry.idx;
         var item = document.createElement("div");
@@ -1957,7 +2369,8 @@ button:active { transform: scale(.97); }
 
         var numBadge = document.createElement("div");
         numBadge.className = "wrong-num";
-        numBadge.textContent = (!w.num || w.num === "-") ? "사진" : (w.num.indexOf("번") !== -1 ? w.num : w.num + "번");
+        var baseNum = (!w.num || w.num === "-") ? "사진" : (String(w.num).indexOf("번") !== -1 ? w.num : w.num + "번");
+        numBadge.textContent = (wrongScope === "all" ? (String(entry.year).slice(-2) + " " + entry.subj.slice(0, 2) + " " + entry.round + "회 ") : "") + baseNum;
 
         var noteTa = document.createElement("textarea");
         noteTa.className = "wrong-note";
@@ -1965,8 +2378,8 @@ button:active { transform: scale(.97); }
         noteTa.placeholder = "피드백...";
         noteTa.value = w.note || "";
         noteTa.addEventListener("change", function () {
-          var cur = getRec(hState.year, hState.subj, hState.round);
-          if (cur.wrongs[idx]) { cur.wrongs[idx].note = noteTa.value; saveRec(hState.year, hState.subj, hState.round, cur); }
+          var cur = getRec(entry.year, entry.subj, entry.round);
+          if (cur.wrongs[idx]) { cur.wrongs[idx].note = noteTa.value; saveRec(entry.year, entry.subj, entry.round, cur); }
         });
 
         var delBtn = document.createElement("button");
@@ -1975,9 +2388,9 @@ button:active { transform: scale(.97); }
         delBtn.setAttribute("aria-label", "삭제");
         delBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>';
         delBtn.addEventListener("click", function () {
-          var cur = getRec(hState.year, hState.subj, hState.round);
+          var cur = getRec(entry.year, entry.subj, entry.round);
           cur.wrongs.splice(idx, 1);
-          saveRec(hState.year, hState.subj, hState.round, cur);
+          saveRec(entry.year, entry.subj, entry.round, cur);
           renderHoedokEditor();
         });
         row.appendChild(numBadge);
@@ -2002,15 +2415,41 @@ button:active { transform: scale(.97); }
           sb.title = st.desc;
           sb.textContent = st.emoji + " " + st.label;
           sb.addEventListener("click", function () {
-            var cur = getRec(hState.year, hState.subj, hState.round);
+            var cur = getRec(entry.year, entry.subj, entry.round);
             if (!cur.wrongs[idx]) return;
             cur.wrongs[idx].status = (cur.wrongs[idx].status === st.id) ? "" : st.id;
-            saveRec(hState.year, hState.subj, hState.round, cur);
+            saveRec(entry.year, entry.subj, entry.round, cur);
             renderHoedokEditor();
           });
           stRow.appendChild(sb);
         });
         item.appendChild(stRow);
+
+        var itemSubjCats = getWrongCatsForSubj(entry.subj);
+        if (itemSubjCats.length) {
+          var wCats = normalizeCats(w);
+          var cRow = document.createElement("div");
+          cRow.className = "wrong-item-cat-row";
+          itemSubjCats.forEach(function (c) {
+            var cb = document.createElement("button");
+            cb.type = "button";
+            cb.className = "wrong-item-cat-btn" + (wCats.indexOf(c) !== -1 ? " active" : "");
+            cb.textContent = c;
+            cb.addEventListener("click", function () {
+              var cur = getRec(entry.year, entry.subj, entry.round);
+              if (!cur.wrongs[idx]) return;
+              var arr = normalizeCats(cur.wrongs[idx]).slice();
+              var pos = arr.indexOf(c);
+              if (pos === -1) arr.push(c);
+              else arr.splice(pos, 1);
+              cur.wrongs[idx].cats = arr;
+              saveRec(entry.year, entry.subj, entry.round, cur);
+              renderHoedokEditor();
+            });
+            cRow.appendChild(cb);
+          });
+          item.appendChild(cRow);
+        }
 
         var photos = Array.isArray(w.photos) ? w.photos : [];
         var pWrap = document.createElement("div");
@@ -2027,7 +2466,7 @@ button:active { transform: scale(.97); }
           im.alt = "오답노트 사진";
           tb.appendChild(im);
           tb.addEventListener("click", function () {
-            openLightbox(wrongPhotoItems(w, hState.year, hState.subj, hState.round), pi);
+            openLightbox(wrongPhotoItems(w, entry.year, entry.subj, entry.round), pi);
           });
           var xb = document.createElement("button");
           xb.type = "button";
@@ -2035,12 +2474,12 @@ button:active { transform: scale(.97); }
           xb.setAttribute("aria-label", "사진 삭제");
           xb.innerHTML = X_SVG;
           xb.addEventListener("click", function () {
-            var cur = getRec(hState.year, hState.subj, hState.round);
+            var cur = getRec(entry.year, entry.subj, entry.round);
             if (!cur.wrongs[idx]) return;
             var list = Array.isArray(cur.wrongs[idx].photos) ? cur.wrongs[idx].photos : [];
             list.splice(pi, 1);
             cur.wrongs[idx].photos = list;
-            saveRec(hState.year, hState.subj, hState.round, cur);
+            saveRec(entry.year, entry.subj, entry.round, cur);
             renderHoedokEditor();
           });
           tw.appendChild(tb);
@@ -2060,14 +2499,14 @@ button:active { transform: scale(.97); }
               if (res.failed) showToast("사진을 불러오지 못했어요. 스크린샷으로 다시 시도해 주세요.", true);
               return;
             }
-            var cur = getRec(hState.year, hState.subj, hState.round);
+            var cur = getRec(entry.year, entry.subj, entry.round);
             if (!cur.wrongs[idx]) return;
             var list = Array.isArray(cur.wrongs[idx].photos) ? cur.wrongs[idx].photos.slice() : [];
             var room = Math.max(0, MAX_WRONG_PHOTOS - list.length);
             var add = res.photos.slice(0, room);
             if (!add.length) { showToast("한 오답당 사진은 " + MAX_WRONG_PHOTOS + "장까지 저장할 수 있어요."); return; }
             cur.wrongs[idx].photos = list.concat(add);
-            if (saveRec(hState.year, hState.subj, hState.round, cur)) {
+            if (saveRec(entry.year, entry.subj, entry.round, cur)) {
               if (res.failed) showToast("사진 " + res.failed + "장은 불러오지 못했어요. 스크린샷으로 다시 시도해 주세요.");
               else if (res.photos.length > add.length) showToast("한 오답당 사진은 " + MAX_WRONG_PHOTOS + "장까지 저장할 수 있어요.");
               renderHoedokEditor();
@@ -2109,9 +2548,10 @@ button:active { transform: scale(.97); }
         sortedPrev.forEach(function (pw) {
           var t = document.createElement("span");
           t.className = "prev-tag";
-          var pNum = (!pw.num || pw.num === "-") ? "사진" : (pw.num.indexOf("번") !== -1 ? pw.num : pw.num + "번");
+          var pNum = (!pw.num || pw.num === "-") ? "사진" : (String(pw.num).indexOf("번") !== -1 ? pw.num : pw.num + "번");
           var pSt = pw.status ? getWrongStatus(pw.status) : null;
-          t.textContent = (pSt ? pSt.emoji + " " : "") + pNum + (pw.note ? " · " + pw.note : "");
+          var pCats = normalizeCats(pw);
+          t.textContent = (pSt ? pSt.emoji + " " : "") + pNum + (pCats.length ? " [" + pCats.join(",") + "]" : "") + (pw.note ? " · " + pw.note : "");
           tags.appendChild(t);
         });
         box.appendChild(tags);
@@ -2213,6 +2653,64 @@ button:active { transform: scale(.97); }
       box.appendChild(foot);
     }
 
+    /* Category frequency stats for 언어논리 / 상황판단 */
+    var subjCats = getWrongCatsForSubj(hState.subj);
+    if (subjCats.length) {
+      var curCatCounts = {};
+      var allCatCounts = {};
+      subjCats.forEach(function (c) { curCatCounts[c] = 0; allCatCounts[c] = 0; });
+      (curRec.wrongs || []).forEach(function (w) {
+        normalizeCats(w).forEach(function (c) {
+          if (Object.prototype.hasOwnProperty.call(curCatCounts, c)) curCatCounts[c]++;
+        });
+      });
+      var allSubjTotal = 0;
+      for (var j = 0; j < localStorage.length; j++) {
+        var rk = localStorage.key(j);
+        if (!rk || rk.indexOf("rec_") !== 0) continue;
+        if (rk.indexOf("_" + hState.subj + "_") === -1) continue;
+        try {
+          var ro = JSON.parse(localStorage.getItem(rk));
+          if (ro && Array.isArray(ro.wrongs)) {
+            allSubjTotal += ro.wrongs.length;
+            ro.wrongs.forEach(function (w) {
+              normalizeCats(w).forEach(function (c) {
+                if (Object.prototype.hasOwnProperty.call(allCatCounts, c)) allCatCounts[c]++;
+              });
+            });
+          }
+        } catch (e) {}
+      }
+
+      var cSec = document.createElement("div");
+      cSec.className = "cat-stats-section";
+      var cHead = document.createElement("div");
+      cHead.className = "cat-stats-head";
+      cHead.innerHTML = '<span>' + hState.subj + ' 유형별 많이 틀린 순</span><span class="wrong-stats-sub">전체 누적 ' + allSubjTotal + '문항 기준 (복수 선택 합산)</span>';
+      cSec.appendChild(cHead);
+
+      var sortedCats = subjCats.slice().sort(function (a, b) {
+        if (allCatCounts[b] !== allCatCounts[a]) return allCatCounts[b] - allCatCounts[a];
+        return curCatCounts[b] - curCatCounts[a];
+      });
+      var maxCnt = Math.max(1, allCatCounts[sortedCats[0]] || 0);
+      sortedCats.forEach(function (c) {
+        var allN = allCatCounts[c];
+        var curN = curCatCounts[c];
+        var pct = allN > 0 ? Math.round((allN / maxCnt) * 100) : 0;
+        var r = document.createElement("div");
+        r.className = "cat-stat-row";
+        r.innerHTML =
+          '<div class="cat-stat-top">' +
+            '<span class="cat-stat-name">' + c + '</span>' +
+            '<span class="cat-stat-val">누적 ' + allN + '회' + (curN > 0 ? ' (이번 ' + curN + ')' : '') + '</span>' +
+          '</div>' +
+          '<div class="cat-stat-track"><div class="cat-stat-fill" style="width:' + pct + '%;"></div></div>';
+        cSec.appendChild(r);
+      });
+      box.appendChild(cSec);
+    }
+
     wrap.appendChild(box);
   }
 
@@ -2262,10 +2760,12 @@ button:active { transform: scale(.97); }
     var cur = getRec(hState.year, hState.subj, hState.round);
     var entry = { id: Date.now(), num: num || "-", note: note };
     if (pendingWrongStatus) entry.status = pendingWrongStatus;
+    if (pendingWrongCats.length) entry.cats = pendingWrongCats.slice();
     if (pendingWrongPhotos.length) entry.photos = pendingWrongPhotos.slice();
     cur.wrongs.push(entry);
     if (!saveRec(hState.year, hState.subj, hState.round, cur)) return;
     pendingWrongStatus = "";
+    pendingWrongCats = [];
     pendingWrongPhotos = [];
     numEl.value = "";
     noteEl.value = "";
@@ -2289,77 +2789,6 @@ button:active { transform: scale(.97); }
     etc: { name: "기타", bg: "var(--t-etc-bg)", fg: "var(--t-etc-fg)" }
   };
   var DEFAULT_PLAN = [
-    { date: "2026-12-18", label: "12/18 (금)", tag: "", type: "", items: [
-      { id: "18-1", cat: "lang", text: "언논 1-2강", done: false },
-      { id: "18-2", cat: "situ", text: "상판 9-10강", done: false },
-      { id: "18-3", cat: "exam", text: "저녁 기출 · 언논 26", done: false },
-      { id: "18-4", cat: "skill", text: "1회독 p.10-75", done: false }
-    ]},
-    { date: "2026-12-19", label: "12/19 (토)", tag: "", type: "", items: [
-      { id: "19-1", cat: "lang", text: "언논 3-4강", done: false },
-      { id: "19-2", cat: "situ", text: "상판 11-12강", done: false },
-      { id: "19-3", cat: "exam", text: "저녁 기출 · 상판 26", done: false },
-      { id: "19-4", cat: "skill", text: "1회독 p.76-109", done: false }
-    ]},
-    { date: "2026-12-20", label: "12/20 (일)", tag: "휴식", type: "rest", items: [
-      { id: "20-1", cat: "etc", text: "쉬는 날", done: false }
-    ]},
-    { date: "2026-12-21", label: "12/21 (월)", tag: "휴식", type: "rest", items: [
-      { id: "21-rest", cat: "etc", text: "아파서 쉬는 날 💊", done: false }
-    ]},
-    { date: "2026-12-22", label: "12/22 (화)", tag: "일찍 마무리", type: "early", items: [
-      { id: "21-1", cat: "lang", text: "언논 5-6강", done: false },
-      { id: "21-2", cat: "situ", text: "상판 13-14강", done: false }
-    ]},
-    { date: "2026-12-23", label: "12/23 (수)", tag: "", type: "", items: [
-      { id: "22-1", cat: "lang", text: "언논 7-8강", done: false },
-      { id: "22-2", cat: "situ", text: "상판 15-16강", done: false },
-      { id: "22-3", cat: "exam", text: "저녁 기출 · 자료 26", done: false },
-      { id: "21-3", cat: "skill", text: "1회독 p.110-151", done: false }
-    ]},
-    { date: "2026-12-24", label: "12/24 (목)", tag: "", type: "", items: [
-      { id: "23-1", cat: "lang", text: "언논 9-10강", done: false },
-      { id: "23-2", cat: "situ", text: "상판 17-18강", done: false },
-      { id: "24-data-wrong", cat: "data", text: "26 자료 오답", done: false },
-      { id: "22-4", cat: "skill", text: "1회독 p.152-203", done: false }
-    ]},
-    { date: "2026-12-25", label: "12/25 (금)", tag: "", type: "", items: [
-      { id: "24-1", cat: "lang", text: "언논 11-12강", done: false },
-      { id: "24-2", cat: "situ", text: "상판 19-20강", done: false },
-      { id: "23-3", cat: "exam", text: "저녁 기출 · 언논 25", done: false },
-      { id: "23-4", cat: "skill", text: "1회독 p.204-254", done: false }
-    ]},
-    { date: "2026-12-26", label: "12/26 (토)", tag: "", type: "", items: [
-      { id: "25-1", cat: "lang", text: "언논 13-14강", done: false },
-      { id: "25-2", cat: "situ", text: "상판 21-22강", done: false },
-      { id: "24-3", cat: "exam", text: "저녁 기출 · 상판 25", done: false },
-      { id: "24-4", cat: "skill", text: "1회독 p.255-313", done: false }
-    ]},
-    { date: "2026-12-27", label: "12/27 (일)", tag: "", type: "", items: [
-      { id: "26-1", cat: "lang", text: "언논 15-16강", done: false },
-      { id: "26-2", cat: "situ", text: "상판 23-24강", done: false },
-      { id: "25-3", cat: "exam", text: "저녁 기출 · 자료 25", done: false },
-      { id: "25-4", cat: "skill", text: "1회독 p.314~P2끝", done: false }
-    ]},
-    { date: "2026-12-28", label: "12/28 (월)", tag: "휴식", type: "rest", items: [
-      { id: "27-1", cat: "etc", text: "쉬는 날", done: false }
-    ]},
-    { date: "2026-12-29", label: "12/29 (화)", tag: "", type: "", items: [
-      { id: "28-1", cat: "lang", text: "언논 17-18강", done: false },
-      { id: "28-2", cat: "situ", text: "상판 5-6강", done: false },
-      { id: "26-3", cat: "exam", text: "저녁 기출 · 언논 24", done: false },
-      { id: "26-4", cat: "skill", text: "2회독 p.10-75", done: false }
-    ]},
-    { date: "2026-12-30", label: "12/30 (수)", tag: "", type: "", items: [
-      { id: "29-1", cat: "lang", text: "언논 19-20강", done: false },
-      { id: "29-2", cat: "situ", text: "상판 7-8강", done: false },
-      { id: "28-3", cat: "exam", text: "저녁 기출 · 상판 24", done: false },
-      { id: "28-4", cat: "skill", text: "2회독 p.76-151", done: false }
-    ]},
-    { date: "2026-12-31", label: "12/31 (목)", tag: "일찍 마무리", type: "early", items: [
-      { id: "30-1", cat: "lang", text: "언논 21-22강", done: false },
-      { id: "29-4", cat: "skill", text: "2회독 p.152-203", done: false }
-    ]},
     { date: "2027-01-01", label: "1/1 (금)", tag: "", type: "", items: [
       { id: "31-1", cat: "lang", text: "언논 23-24강 완강", done: false },
       { id: "29-3", cat: "exam", text: "저녁 기출 · 자료 24", done: false },
@@ -2422,7 +2851,7 @@ button:active { transform: scale(.97); }
   function initialIdx() {
     var t = todayStr();
     for (var i = 0; i < DEFAULT_PLAN.length; i++) if (DEFAULT_PLAN[i].date === t) return i;
-    return 1;
+    return 0;
   }
   var selectedIdx = initialIdx();
   var plannerSub = "today";
