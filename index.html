@@ -813,7 +813,14 @@ button:active { transform: scale(.97); }
   border: 1px solid rgba(90,62,43,.16); background: var(--card);
   font-size: 12px; font-weight: 700; color: var(--text); max-width: 110px;
 }
-.excel-cats-cell { display: flex; flex-wrap: wrap; gap: 4px; min-width: 150px; }
+.excel-cats-cell { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 110px; cursor: pointer; }
+.excel-cat-edit-btn {
+  display: inline-flex; align-items: center;
+  min-height: 24px; padding: 0 7px; border-radius: 999px;
+  background: var(--fill); color: var(--quiet);
+  font-size: 11px; font-weight: 700;
+}
+.excel-cat-edit-btn:active { opacity: 0.7; }
 .excel-note-ta {
   width: 100%; min-width: 160px; border: 1px solid transparent; border-radius: 6px;
   background: transparent; font-size: 12.5px; line-height: 1.4;
@@ -1722,6 +1729,7 @@ button:active { transform: scale(.97); }
   };
   var pendingWrongStatus = "";
   var pendingWrongCats = [];
+  var editingCatRowKey = "";
   var wrongViewMode = sessionStorage.getItem("ppoppi_wrong_view") || "excel";
   var wrongScope = sessionStorage.getItem("ppoppi_wrong_scope") || "cur";
   var wrongCatFilter = "all";
@@ -2293,27 +2301,63 @@ button:active { transform: scale(.97); }
         var tdCat = document.createElement("td");
         var subjCats = getWrongCatsForSubj(entry.subj);
         var wCats = normalizeCats(w);
+        var rowKey = entry.year + "|" + entry.subj + "|" + entry.round + "|" + entry.idx;
         if (subjCats.length) {
           var cWrap = document.createElement("div");
           cWrap.className = "excel-cats-cell";
-          subjCats.forEach(function (c) {
-            var cb = document.createElement("button");
-            cb.type = "button";
-            cb.className = "wrong-item-cat-btn" + (wCats.indexOf(c) !== -1 ? " active" : "");
-            cb.textContent = c;
-            cb.addEventListener("click", function () {
-              var cur = getRec(entry.year, entry.subj, entry.round);
-              if (!cur.wrongs[entry.idx]) return;
-              var arr = normalizeCats(cur.wrongs[entry.idx]).slice();
-              var pos = arr.indexOf(c);
-              if (pos === -1) arr.push(c);
-              else arr.splice(pos, 1);
-              cur.wrongs[entry.idx].cats = arr;
-              saveRec(entry.year, entry.subj, entry.round, cur);
+          if (editingCatRowKey === rowKey) {
+            subjCats.forEach(function (c) {
+              var cb = document.createElement("button");
+              cb.type = "button";
+              cb.className = "wrong-item-cat-btn" + (wCats.indexOf(c) !== -1 ? " active" : "");
+              cb.textContent = c;
+              cb.addEventListener("click", function () {
+                var cur = getRec(entry.year, entry.subj, entry.round);
+                if (!cur.wrongs[entry.idx]) return;
+                var arr = normalizeCats(cur.wrongs[entry.idx]).slice();
+                var pos = arr.indexOf(c);
+                if (pos === -1) arr.push(c);
+                else arr.splice(pos, 1);
+                cur.wrongs[entry.idx].cats = arr;
+                saveRec(entry.year, entry.subj, entry.round, cur);
+                renderHoedokEditor();
+              });
+              cWrap.appendChild(cb);
+            });
+            var doneBtn = document.createElement("button");
+            doneBtn.type = "button";
+            doneBtn.className = "excel-cat-edit-btn";
+            doneBtn.textContent = "완료";
+            doneBtn.addEventListener("click", function () {
+              editingCatRowKey = "";
               renderHoedokEditor();
             });
-            cWrap.appendChild(cb);
-          });
+            cWrap.appendChild(doneBtn);
+          } else {
+            if (wCats.length) {
+              wCats.forEach(function (c) {
+                var pill = document.createElement("span");
+                pill.className = "wrong-cat-pill";
+                pill.textContent = c;
+                cWrap.appendChild(pill);
+              });
+            }
+            var editBtn = document.createElement("button");
+            editBtn.type = "button";
+            editBtn.className = "excel-cat-edit-btn";
+            editBtn.textContent = wCats.length ? "수정" : "+ 유형";
+            editBtn.addEventListener("click", function () {
+              editingCatRowKey = rowKey;
+              renderHoedokEditor();
+            });
+            cWrap.appendChild(editBtn);
+            cWrap.addEventListener("click", function (ev) {
+              if (ev.target === cWrap || ev.target.classList.contains("wrong-cat-pill")) {
+                editingCatRowKey = rowKey;
+                renderHoedokEditor();
+              }
+            });
+          }
           tdCat.appendChild(cWrap);
         } else {
           tdCat.innerHTML = '<span class="quiet" style="font-size:11px;">-</span>';
@@ -2428,26 +2472,54 @@ button:active { transform: scale(.97); }
         var itemSubjCats = getWrongCatsForSubj(entry.subj);
         if (itemSubjCats.length) {
           var wCats = normalizeCats(w);
+          var cRowKey = entry.year + "|" + entry.subj + "|" + entry.round + "|" + entry.idx;
           var cRow = document.createElement("div");
           cRow.className = "wrong-item-cat-row";
-          itemSubjCats.forEach(function (c) {
-            var cb = document.createElement("button");
-            cb.type = "button";
-            cb.className = "wrong-item-cat-btn" + (wCats.indexOf(c) !== -1 ? " active" : "");
-            cb.textContent = c;
-            cb.addEventListener("click", function () {
-              var cur = getRec(entry.year, entry.subj, entry.round);
-              if (!cur.wrongs[idx]) return;
-              var arr = normalizeCats(cur.wrongs[idx]).slice();
-              var pos = arr.indexOf(c);
-              if (pos === -1) arr.push(c);
-              else arr.splice(pos, 1);
-              cur.wrongs[idx].cats = arr;
-              saveRec(entry.year, entry.subj, entry.round, cur);
+          if (editingCatRowKey === cRowKey) {
+            itemSubjCats.forEach(function (c) {
+              var cb = document.createElement("button");
+              cb.type = "button";
+              cb.className = "wrong-item-cat-btn" + (wCats.indexOf(c) !== -1 ? " active" : "");
+              cb.textContent = c;
+              cb.addEventListener("click", function () {
+                var cur = getRec(entry.year, entry.subj, entry.round);
+                if (!cur.wrongs[idx]) return;
+                var arr = normalizeCats(cur.wrongs[idx]).slice();
+                var pos = arr.indexOf(c);
+                if (pos === -1) arr.push(c);
+                else arr.splice(pos, 1);
+                cur.wrongs[idx].cats = arr;
+                saveRec(entry.year, entry.subj, entry.round, cur);
+                renderHoedokEditor();
+              });
+              cRow.appendChild(cb);
+            });
+            var cDoneBtn = document.createElement("button");
+            cDoneBtn.type = "button";
+            cDoneBtn.className = "excel-cat-edit-btn";
+            cDoneBtn.textContent = "완료";
+            cDoneBtn.addEventListener("click", function () {
+              editingCatRowKey = "";
               renderHoedokEditor();
             });
-            cRow.appendChild(cb);
-          });
+            cRow.appendChild(cDoneBtn);
+          } else {
+            wCats.forEach(function (c) {
+              var pill = document.createElement("span");
+              pill.className = "wrong-cat-pill";
+              pill.textContent = c;
+              cRow.appendChild(pill);
+            });
+            var cEditBtn = document.createElement("button");
+            cEditBtn.type = "button";
+            cEditBtn.className = "excel-cat-edit-btn";
+            cEditBtn.textContent = wCats.length ? "수정" : "+ 유형";
+            cEditBtn.addEventListener("click", function () {
+              editingCatRowKey = cRowKey;
+              renderHoedokEditor();
+            });
+            cRow.appendChild(cEditBtn);
+          }
           item.appendChild(cRow);
         }
 
